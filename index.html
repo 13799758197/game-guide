@@ -1,556 +1,68 @@
+
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>逃离鸭科夫 - 完整任务流程攻略（视频+图文）</title>
+    <title>逃离鸭科夫攻略 - 首页</title>
     <style>
-        :root {
-            --bg: #0b0f14;
-            --card: #141a22;
-            --text: #cfd4db;
-            --accent: #e2a82c;
-            --border: #2a3040;
-            --red: #f74e4e;
-            --green: #3ecf5c;
-            --blue: #4da6ff;
-        }
+        :root { --bg: #0b0f14; --card: #141a22; --text: #cfd4db; --accent: #e2a82c; --border: #2a3040; --red: #f74e4e; --green: #3ecf5c; --blue: #4da6ff; }
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            background: var(--bg);
-            color: var(--text);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
-            line-height: 1.9;
-        }
+        body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.9; }
         .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
-
-        /* 导航 */
-        .top-bar {
-            background: var(--card);
-            border-bottom: 1px solid var(--border);
-            padding: 12px 26px;
-            display: flex;
-            align-items: center;
-            gap: 22px;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            flex-wrap: wrap;
-        }
-        .top-bar a { color: var(--text); text-decoration: none; font-size: 0.95rem; }
-        .top-bar a:hover { color: var(--accent); }
-        .top-bar strong { color: var(--accent); font-size: 1.1rem; }
-
-        .hero {
-            text-align: center;
-            padding: 60px 20px 40px;
-            border-bottom: 1px solid var(--border);
-            background: linear-gradient(180deg, rgba(226,168,44,0.05), transparent);
-        }
-        .hero h1 { font-size: 2.7rem; margin-bottom: 10px; }
-        .hero p { color: #8899aa; font-size: 1.1rem; }
-
-        section { margin: 50px 0; }
-        h2 { font-size: 1.9rem; border-left: 5px solid var(--accent); padding-left: 16px; margin-bottom: 24px; color: #f0d88a; }
-        h3 { font-size: 1.4rem; margin: 30px 0 12px; color: var(--accent); }
-        h4 { font-size: 1.15rem; margin: 22px 0 10px; color: #d4c090; }
-
-        .card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 26px 30px;
-            margin: 22px 0;
-        }
-        .card p, .card li { margin: 8px 0; }
-        .card ul, .card ol { margin: 10px 0 10px 26px; }
-
-        .highlight { color: var(--accent); font-weight: 600; }
-        .danger { color: var(--red); font-weight: 600; }
-        .success { color: var(--green); font-weight: 600; }
-
-        .badge {
-            display: inline-block;
-            background: var(--accent);
-            color: #000;
-            font-weight: 700;
-            padding: 3px 12px;
-            border-radius: 5px;
-            font-size: 0.85rem;
-            margin-right: 8px;
-        }
-        .badge.red { background: var(--red); color: #fff; }
-        .badge.green { background: var(--green); color: #000; }
-        .badge.blue { background: var(--blue); color: #000; }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 18px 0;
-        }
-        th, td {
-            text-align: left;
-            padding: 12px 16px;
-            border-bottom: 1px solid var(--border);
-        }
-        th { background: #1a2230; color: var(--accent); font-weight: 700; }
-        tr:hover { background: rgba(226,168,44,0.04); }
-
-        .toc {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 24px 30px;
-            margin: 28px 0;
-        }
-        .toc summary { font-size: 1.25rem; font-weight: 700; color: var(--accent); cursor: pointer; }
-        .toc ol { margin-top: 14px; padding-left: 22px; }
-        .toc li { margin: 6px 0; }
-        .toc a { color: var(--text); text-decoration: none; }
-        .toc a:hover { color: var(--accent); }
-
-        .task-number {
-            display: inline-block;
-            background: var(--accent);
-            color: #000;
-            width: 28px; height: 28px; border-radius: 50%;
-            text-align: center; line-height: 28px; font-weight: 700;
-            font-size: 0.9rem; margin-right: 8px;
-        }
-
-        .reward-box {
-            background: #1a2a1a; border: 1px solid #2a4a2a;
-            border-radius: 8px; padding: 14px 18px; margin: 14px 0;
-        }
-        .reward-box strong { color: var(--green); }
-        .tip-box {
-            background: #1a1a2a; border: 1px solid #2a2a4a;
-            border-radius: 8px; padding: 14px 18px; margin: 14px 0;
-        }
-        .tip-box strong { color: var(--blue); }
-        .warn-box {
-            background: #2a1a1a; border: 1px solid #4a2a2a;
-            border-radius: 8px; padding: 14px 18px; margin: 14px 0;
-        }
-        .warn-box strong { color: var(--red); }
-
-        /* 视频区 */
-        .video-section {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 20px;
-            margin: 30px 0;
-        }
-        .video-section h3 { margin-top: 0; }
-        .video-container {
-            position: relative;
-            padding-bottom: 56.25%;
-            height: 0;
-            overflow: hidden;
-            margin: 16px 0;
-        }
-        .video-container iframe {
-            position: absolute;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-        }
-
-        /* 截图占位替换 */
-        .screenshot-placeholder {
-            background: #1a1a1a;
-            border: 1px dashed var(--border);
-            border-radius: 8px;
-            padding: 30px 20px;
-            text-align: center;
-            margin: 16px 0;
-            color: #667788;
-        }
-        .screenshot-placeholder::before {
-            content: "📹 截图示例";
-            display: block;
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: var(--accent);
-            margin-bottom: 8px;
-        }
-
-        footer {
-            text-align: center;
-            padding: 30px;
-            font-size: 0.85rem;
-            color: #667;
-            border-top: 1px solid var(--border);
-            margin-top: 50px;
-        }
-
-        @media (max-width: 600px) {
-            .hero h1 { font-size: 1.8rem; }
-            h2 { font-size: 1.4rem; }
-            .card { padding: 18px 16px; }
-            table { font-size: 0.85rem; }
-            th, td { padding: 8px 10px; }
-        }
+        nav { background: var(--card); border-bottom: 1px solid var(--border); padding: 12px 20px; display: flex; gap: 16px; flex-wrap: wrap; position: sticky; top: 0; z-index: 100; }
+        nav a { color: var(--text); text-decoration: none; font-size: 0.95rem; } nav a:hover { color: var(--accent); } nav strong { color: var(--accent); font-size: 1.1rem; }
+        .hero { text-align: center; padding: 60px 20px 40px; border-bottom: 1px solid var(--border); background: linear-gradient(180deg, rgba(226,168,44,0.05), transparent); }
+        .hero h1 { font-size: 2.7rem; margin-bottom: 10px; } .hero p { color: #8899aa; font-size: 1.1rem; }
+        h2 { font-size: 1.9rem; border-left: 5px solid var(--accent); padding-left: 16px; margin: 40px 0 20px; color: #f0d88a; }
+        .card-list { display: flex; flex-wrap: wrap; gap: 16px; margin: 24px 0; }
+        .card-link { flex: 1 1 180px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 20px; text-align: center; transition: transform 0.2s; color: var(--text); text-decoration: none; }
+        .card-link:hover { transform: translateY(-4px); border-color: var(--accent); color: var(--accent); } .card-link h3 { font-size: 1.2rem; }
+        .video-card { background: #0a0f14; border: 1px solid var(--border); border-radius: 8px; margin: 20px 0; overflow: hidden; }
+        .video-header { background: #111; padding: 10px 16px; font-size: 0.95rem; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); }
+        .video-embed { position: relative; padding-bottom: 56.25%; height: 0; } .video-embed iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+        table { width: 100%; border-collapse: collapse; margin: 18px 0; } th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--border); } th { background: #1a2230; color: var(--accent); font-weight: 700; }
+        footer { text-align: center; padding: 30px; font-size: 0.85rem; color: #667; border-top: 1px solid var(--border); margin-top: 50px; }
     </style>
 </head>
 <body>
-
-<!-- 导航 -->
-<div class="top-bar">
-    <strong>🦆 Duckov Guide</strong>
-    <a href="#">首页</a>
-    <a href="#video-overview">视频攻略</a>
-    <a href="#s1">零号区</a>
-    <a href="#s2">仓库区</a>
-    <a href="#s3">农场镇</a>
-    <a href="#s4">J-Lab</a>
-    <a href="#s5">风暴区</a>
-    <a href="#s6">Boss速查</a>
-    <a href="#s7">钥匙速查</a>
-</div>
-
-<div class="hero">
-    <h1>《逃离鸭科夫》完整任务流程攻略</h1>
-    <p>视频攻略总览 + 详细图文步骤 · 涵盖全部地图 · 每个任务精细指引</p>
-</div>
-
+<nav><strong>🦆 Duckov Guide</strong> <a href="index.html">首页</a> <a href="zero.html">零号区</a> <a href="warehouse.html">仓库区</a> <a href="farm.html">农场镇</a> <a href="jlab.html">J-Lab</a> <a href="storm.html">风暴区</a> <a href="#boss-table">Boss速查</a> <a href="#keys-table">钥匙速查</a></nav>
+<div class="hero"><h1>《逃离鸭科夫》完整任务流程攻略</h1><p>点击下方区域进入独立攻略页面，查看分段视频与详细文字</p></div>
 <div class="container">
-
-    <!-- 目录 -->
-    <details class="toc" open>
-        <summary>📖 目录（点击展开/收起）</summary>
-        <ol>
-            <li><a href="#video-overview">📹 视频攻略总览</a></li>
-            <li><a href="#s1">零号区</a></li>
-            <li><a href="#s2">仓库区</a></li>
-            <li><a href="#s3">农场镇</a></li>
-            <li><a href="#s4">J-Lab 实验室</a></li>
-            <li><a href="#s5">风暴区</a></li>
-            <li><a href="#s6">全Boss速查表</a></li>
-            <li><a href="#s7">钥匙道具速查表</a></li>
-        </ol>
-    </details>
-
-    <!-- ===== 视频攻略总览 ===== -->
-    <div class="video-section" id="video-overview">
-        <h2>📹 视频攻略总览（新手入门 / 全流程参考）</h2>
-        <p>以下视频来自 B 站玩家社区，建议先观看大概流程，再对照下方文字攻略查漏补缺。</p>
-
-        <div class="card">
-            <h3>🎥 全流程攻略（零号区 – 农场镇）</h3>
-            <div class="video-container">
-                <iframe src="https://player.bilibili.com/player.html?bvid=BV1CosJzGEMW&page=1&high_quality=1"
-                        allowfullscreen="true" border="0" frameborder="no" framespacing="0"
-                        sandbox="allow-top-navigation allow-same-origin allow-forms allow-scripts">
-                </iframe>
-            </div>
-            <p style="margin-top:10px; font-size:0.9rem;">▲ 包含新手引导、零号区任务、仓库区探索、农场镇开荒，时长约 40 分钟。</p>
-        </div>
-
-        <div class="card">
-            <h3>🎥 攻略合集（任务细节 / Boss 打法）</h3>
-            <div class="video-container">
-                <iframe src="https://player.bilibili.com/player.html?bvid=BV1ZRs1zzE6q&page=1&high_quality=1"
-                        allowfullscreen="true" border="0" frameborder="no" framespacing="0"
-                        sandbox="allow-top-navigation allow-same-origin allow-forms allow-scripts">
-                </iframe>
-            </div>
-            <p style="margin-top:10px; font-size:0.9rem;">▲ 多个任务片段合集，包含 Boss 战演示，可跳转对应分 P。</p>
-        </div>
-        <p class="highlight">💡 提示：具体每个地点的截图，可以暂停上面的视频自行截取。下方为详细的文字攻略。</p>
-    </div>
-
-    <!-- ===== 以下所有文字攻略，完全保留，无缩减 ===== -->
-    <!-- 零号区 -->
-    <section id="s1">
-        <h2>一、零号区（Zone Zero）—— 新手起步</h2>
-        <p>作为游戏的初始区域，零号区承担着新手引导和前期积累的重任。<span class="badge">推荐等级</span> 无门槛</p>
-
-        <div class="card" id="s1-t1">
-            <h3><span class="task-number">1</span> 任务一：击杀红鸭子，获取切入刀</h3>
-            <p><strong>接取NPC：</strong>杰夫（Jeff）—— 零号区安全屋外的初始NPC。</p>
-            <!-- 截图占位替换为视频提示 -->
-            <div class="screenshot-placeholder">▲ 杰夫NPC位置 — 请参考上方视频 00:45 处</div>
-
-            <h4>📋 任务目标</h4>
-            <ul>
-                <li>前往<span class="highlight">左侧营地</span>（地图西侧，靠近断桥方向）</li>
-                <li>击杀 <span class="danger">2只“红鸭子”（暴走拾荒者）</span></li>
-                <li>拾取掉落的 <span class="highlight">“切入刀”</span> ×2 并交给杰夫</li>
-            </ul>
-
-            <h4>📍 红鸭子具体位置</h4>
-            <div class="screenshot-placeholder">▲ 篝火堆旁红鸭子 — 视频中 01:10 附近</div>
-            <ul>
-                <li><strong>固定刷新点1：</strong>左侧营地篝火堆旁（坐标约 X:120, Y:340）—— 必定刷新1只</li>
-                <li><strong>固定刷新点2：</strong>营地东侧破损卡车后方（坐标约 X:160, Y:360）—— 概率刷新1只</li>
-            </ul>
-
-            <h4>⚔️ 红鸭子战斗详解</h4>
-            <div class="screenshot-placeholder">▲ 红光闪烁瞬间 — 视频中 01:25 慢放</div>
-            <ul>
-                <li><strong>外观识别：</strong>红色羽毛，体型大一圈，双眼发红光</li>
-                <li><strong>攻击模式：</strong>近身红光闪烁（0.8秒前摇）→ 冲刺撞击；远程投掷爆炸物</li>
-                <li><strong>应对技巧：</strong>
-                    <ul>
-                        <li><span class="highlight">红光闪烁时立刻翻滚躲避</span></li>
-                        <li>翻滚后有2秒硬直，近战攻击背部双倍伤害</li>
-                        <li>霰弹枪头部1-2发击倒</li>
-                        <li><span class="danger">不要站撸</span></li>
-                    </ul>
-                </li>
-                <li><strong>切入刀掉落：</strong>100%掉落，注意背包空间</li>
-            </ul>
-
-            <div class="tip-box">
-                <strong>💡 新手提示：</strong>打不过可先搜刮基础装备；用“面包诱饵”吸引后背偷袭。
-            </div>
-            <div class="reward-box">
-                <strong>🎁 任务奖励：</strong>卢布×500、经验×200、解锁钥匙录入功能、储物箱扩展1格。
-            </div>
-        </div>
-
-        <div class="card" id="s1-t2">
-            <h3><span class="task-number">2</span> 任务二：收集物资，解锁健身功能</h3>
-            <p><strong>接取NPC：</strong>杰夫（完成任务一后自动解锁）</p>
-            <div class="screenshot-placeholder">▲ 各物品位置合集 — 视频中 02:30~04:00</div>
-
-            <h4>📋 任务目标</h4>
-            <ul>
-                <li>收集：<span class="highlight">肌肉鸭泥巴</span>、<span class="highlight">红条香烟</span>、<span class="highlight">鸭蛋</span>、<span class="highlight">苏打饼干</span> 各1个</li>
-                <li>购买 <span class="highlight">“健身器材”</span> ×1</li>
-                <li>交给杰夫</li>
-            </ul>
-
-            <h4>📍 物品获取表</h4>
-            <table>
-                <tr><th>物品</th><th>获取方式</th><th>具体位置</th><th>备注</th></tr>
-                <tr><td>肌肉鸭泥巴</td><td>搜刮地面</td><td>河流沿岸泥滩地带</td><td>刷新率约40%</td></tr>
-                <tr><td>红条香烟</td><td>搜刮桌子</td><td>左侧营地帐篷木桌；灰房子电视柜</td><td>野外商人也可购买</td></tr>
-                <tr><td>鸭蛋</td><td>搜刮鸟巢</td><td>5处树干鸟巢（营地、灰房子后院、断桥旁等）</td><td>每处概率刷新</td></tr>
-                <tr><td>苏打饼干</td><td>搜刮食品箱</td><td>各处蓝色塑料箱</td><td>野外商人50卢布可买</td></tr>
-                <tr><td>健身器材</td><td>商人购买</td><td>安全屋自动售货机</td><td>300卢布</td></tr>
-            </table>
-
-            <div class="reward-box">
-                <strong>🎁 任务奖励：</strong>卢布×800、经验×350、解锁健身功能（近战伤害+10%、翻滚距离+15%）、解锁断桥修复任务。
-            </div>
-        </div>
-
-        <!-- 零号区探索与Boss、钥匙（保留完整文字） -->
-        <!-- 由于篇幅，后续卡片保留所有文字，截图占位统一替换为提示 -->
-        <div class="card" id="s1-t3">
-            <h3>🗺️ 零号区探索要点</h3>
-            <div class="screenshot-placeholder">▲ 灰房子/断桥位置 — 视频中 05:00 地图标记</div>
-            <table>
-                <tr><th>地点</th><th>位置</th><th>重要程度</th><th>说明</th></tr>
-                <tr><td>灰房子</td><td>西北营地东侧公路旁</td><td>⭐⭐⭐⭐⭐</td><td>需“L形房子钥匙”，顶级物资点</td></tr>
-                <tr><td>断桥</td><td>地图中间偏西</td><td>⭐⭐⭐⭐</td><td>修复需3金属片+2木料</td></tr>
-                <tr><td>集装箱区</td><td>地堡入口前</td><td>⭐⭐⭐</td><td>后期传送点可能在此</td></tr>
-                <tr><td>野外商人</td><td>地图中部偏右</td><td>⭐⭐⭐⭐</td><td>卖任务材料、可出售物品</td></tr>
-            </table>
-        </div>
-
-        <div class="card" id="s1-t4">
-            <h3>👾 Boss：矮鸭（公路营地 Boss）</h3>
-            <div class="screenshot-placeholder">▲ 矮鸭营地 — 视频中 07:20 战斗演示</div>
-            <ul>
-                <li><strong>位置：</strong>公路营地固定刷新（右上角）</li>
-                <li><span class="danger">切勿硬冲！</span> Boss有2-3只黑鸭护卫</li>
-                <li><strong>打法：</strong>从右下方推进→清理杂兵→逐个引出黑鸭→消灭Boss</li>
-                <li><strong>装备：</strong>多带药品，双武器满弹</li>
-                <li><strong>掉落：</strong>矮人霰弹枪、随机钥匙</li>
-            </ul>
-        </div>
-
-        <div class="card" id="s1-t5">
-            <h3>🔑 零号区重要钥匙</h3>
-            <ul>
-                <li><strong>L形房子钥匙：</strong>开灰房子，零号区搜刮/商人</li>
-                <li><strong>灰房子后门钥匙卡：</strong>捷径去矮鸭，灰房子内刷新</li>
-                <li><strong>补给箱钥匙：</strong>仓库区获得，5次，矮鸭信标处开箱</li>
-            </ul>
-        </div>
-    </section>
-
-    <!-- 仓库区（保留全部文字，截图改为视频提示） -->
-    <section id="s2">
-        <h2>二、仓库区（Warehouse District）—— 天赋与蓝图</h2>
-        <p>仓库区是解锁新天赋与图纸的关键地图。<span class="badge blue">推荐等级</span> 完成零号区主线后</p>
-
-        <div class="card" id="s2-t1">
-            <h3><span class="task-number">3</span> 任务：解锁地道NPC与天赋树</h3>
-            <div class="screenshot-placeholder">▲ 地道入口 / 地下商人 — 视频中 10:30 处</div>
-            <h4>📋 任务目标</h4>
-            <ul><li>找到地道的隐藏NPC商人，解锁天赋树与蓝图</li></ul>
-            <h4>📍 详细步骤</h4>
-            <ol>
-                <li>从零号区断桥修复后进入仓库区</li>
-                <li>地道入口在<span class="highlight">地图右下角</span>，标有“Storage B2”</li>
-                <li>需要<span class="highlight">“地窖岔路钥匙”</span>（办公室抽屉/Boss掉落/商人）</li>
-                <li>打开铁门下行至B2层，找到戴防毒面具的NPC</li>
-                <li>对话解锁<span class="highlight">“工程学天赋树”</span>，购买蓝图</li>
-            </ol>
-            <div class="reward-box">
-                <strong>🎁 解锁收益：</strong>工程学天赋树（15节点）、约20种蓝图、稀有材料。
-            </div>
-        </div>
-
-        <div class="card" id="s2-t2">
-            <h3>🗺️ 仓库区其他探索要点</h3>
-            <ul>
-                <li>顶层房间：需“仓库主管钥匙”</li>
-                <li>二楼办公室：刷“地窖岔路钥匙”</li>
-                <li>左侧边缘：通往农场镇（需炸弹）</li>
-            </ul>
-        </div>
-
-        <div class="card" id="s2-t3">
-            <h3>👾 Boss：仓库区Boss</h3>
-            <div class="screenshot-placeholder">▲ 中央大厅战斗 — 视频 12:50</div>
-            <ul>
-                <li><strong>位置：</strong>中央大厅一楼货架区</li>
-                <li><strong>装备：</strong>至少4级头盔</li>
-                <li><strong>打法：</strong>货架掩体探头射击，不贪枪</li>
-                <li>佣兵掉落好装备，建议多刷</li>
-            </ul>
-        </div>
-    </section>
-
-    <!-- 农场镇（保留全部文字） -->
-    <section id="s3">
-        <h2>三、农场镇（Farm Town）—— 中期核心</h2>
-        <p><span class="badge red">推荐等级</span> 4级以上护甲</p>
-
-        <div class="card" id="s3-t1">
-            <h3>🗺️ 进入方式</h3>
-            <ol>
-                <li>仓库区左侧铁门“Farm Route”</li>
-                <li>需炸弹（火药×3+金属片×2+引信）</li>
-                <li>放置后远离15米引爆</li>
-            </ol>
-        </div>
-
-        <div class="card" id="s3-t2">
-            <h3>🏠 XO房 —— 顶级物资房</h3>
-            <div class="screenshot-placeholder">▲ X房（红顶）/ O房（蓝顶）— 视频 18:00</div>
-            <ul>
-                <li><strong>X房：</strong>电话亭东50米，显卡、Lab钥匙卡、金徽章</li>
-                <li><strong>O房：</strong>电话亭西40米，高级武器配件</li>
-                <li>钥匙：黑商购买（3000-5000卢布）、Boss掉落</li>
-            </ul>
-        </div>
-
-        <div class="card" id="s3-t3">
-            <h3>🛒 农场镇黑商</h3>
-            <div class="screenshot-placeholder">▲ 钓鱼码头左侧山坡小木屋 — 视频 20:10</div>
-            <ul>
-                <li>位置：钓鱼码头左转上坡30米</li>
-                <li>售卖：高级武器、子弹、钥匙X/O、Lab凭证</li>
-                <li>每次进图刷新商品</li>
-            </ul>
-        </div>
-
-        <div class="card" id="s3-t4">
-            <h3>⚠️ 注意事项</h3>
-            <ul>
-                <li>敌人3-4级穿甲弹，护甲消耗快</li>
-                <li>多个Boss共存，注意听声辨位</li>
-                <li>中央电话亭为安全区</li>
-            </ul>
-        </div>
-    </section>
-
-    <!-- J-Lab（保留全部文字） -->
-    <section id="s4">
-        <h2>四、J-Lab 实验室 —— 高回报高风险</h2>
-        <p><span class="badge red">推荐等级</span> 5-6级护甲</p>
-        <div class="card" id="s4-t1">
-            <h3>🗺️ 进入条件与机制</h3>
-            <div class="screenshot-placeholder">▲ J-Lab地下通道入口 — 视频 25:00</div>
-            <ul>
-                <li>入口：零号区右下角（需仓库区主线完成）</li>
-                <li>凭证：Lab三级凭证（农场镇黑商8000卢布）</li>
-                <li><strong>备用电源：</strong>B1层电力室启动，否则B2一片黑</li>
-            </ul>
-        </div>
-        <div class="card" id="s4-t2">
-            <h3>💰 物资亮点</h3>
-            <ul>
-                <li>显卡5-6张（B2服务器房、B1办公区）</li>
-                <li>黄头：1层红色区域固定刷新</li>
-                <li>黄甲：2层中心深处概率刷新</li>
-            </ul>
-            <div class="warn-box">
-                <strong>⚠️ 彩蛋警告：</strong>B2层“⚠”红色门可能传送回基地，进入前存好重要物品。
-            </div>
-        </div>
-    </section>
-
-    <!-- 风暴区（保留全部文字） -->
-    <section id="s5">
-        <h2>五、风暴区（Storm Zone）—— 终局挑战</h2>
-        <p><span class="badge red">推荐等级</span> 5-6级护甲 + 多种抗性针剂</p>
-        <div class="card" id="s5-t1">
-            <h3>🌩️ 四大Boss详细攻略</h3>
-            <div class="screenshot-placeholder">▲ 四大Boss分布 — 视频 28:00 起</div>
-            <h4>⚡ 电Boss（左上）</h4>
-            <ul><li>火AK+紫弹，硬化针+电抗针，注意躲闪电球</li></ul>
-            <h4>🔩 物理Boss（左下）</h4>
-            <ul><li>不正面交锋，扔燃烧弹跑，火AK远程消耗</li></ul>
-            <h4>🔥 火Boss（右上）</h4>
-            <ul><li>弱冰，火抗针，远程15米外输出</li></ul>
-            <h4>☠️ 毒Boss（右下）</h4>
-            <ul><li>抗毒针必须，黑DT/MCX站撸，掉落6级毒抗甲</li></ul>
-        </div>
-        <div class="card" id="s5-t2">
-            <h3>🛡️ 隐藏Boss：口口口（四骑士）</h3>
-            <ul>
-                <li>需集齐四头盔召唤，风暴枪极限距离点爆</li>
-            </ul>
-        </div>
-        <div class="card" id="s5-t3">
-            <h3>💎 空间晶体</h3>
-            <ul><li>风暴2天气快结束时出门打风暴怪，碎片合成</li></ul>
-        </div>
-    </section>
-
-    <!-- Boss速查表 / 钥匙表（保留完整） -->
-    <section id="s6">
-        <h2>六、全Boss打法速查表</h2>
-        <table>
-            <tr><th>Boss</th><th>地图</th><th>最低装备</th><th>核心打法</th><th>关键掉落</th></tr>
-            <tr><td>矮鸭</td><td>零号区</td><td>霰弹枪</td><td>清护卫后围杀</td><td>矮人霰弹枪</td></tr>
-            <tr><td>仓库区Boss</td><td>仓库区</td><td>4级头</td><td>货架掩体</td><td>地窖岔路钥匙</td></tr>
-            <tr><td>农场镇多Boss</td><td>农场镇</td><td>5级头甲</td><td>逐个清理</td><td>神秘钥匙X/O</td></tr>
-            <tr><td>电Boss</td><td>风暴区左上</td><td>5级头+电抗针</td><td>火AK紫弹</td><td>6级电抗头</td></tr>
-            <tr><td>物理Boss</td><td>风暴区左下</td><td>5级头+黄针</td><td>燃烧弹风筝</td><td>6级物理甲</td></tr>
-            <tr><td>火Boss</td><td>风暴区右上</td><td>火抗针</td><td>弱冰，远程</td><td>火系蓝图</td></tr>
-            <tr><td>毒Boss</td><td>风暴区右下</td><td>抗毒针</td><td>站撸</td><td>6级毒抗甲</td></tr>
-            <tr><td>口口口</td><td>风暴区祭坛</td><td>风暴枪+全针</td><td>60米点爆</td><td>空间核心</td></tr>
-        </table>
-    </section>
-
-    <section id="s7">
-        <h2>七、关键钥匙与道具速查表</h2>
-        <table>
-            <tr><th>钥匙/道具</th><th>获取方式</th><th>用途</th><th>地图</th><th>重要度</th></tr>
-            <tr><td>L形房子钥匙</td><td>零号区搜刮/商人</td><td>灰房子</td><td>零号区</td><td>⭐⭐⭐⭐⭐</td></tr>
-            <tr><td>灰房子后门钥匙卡</td><td>灰房子内</td><td>捷径+保险箱</td><td>零号区</td><td>⭐⭐⭐⭐</td></tr>
-            <tr><td>地窖岔路钥匙</td><td>办公室/Boss</td><td>地道天赋NPC</td><td>仓库区</td><td>⭐⭐⭐⭐⭐</td></tr>
-            <tr><td>仓库主管钥匙</td><td>Boss/搜刮</td><td>顶层房间</td><td>仓库区</td><td>⭐⭐⭐</td></tr>
-            <tr><td>神秘钥匙X</td><td>黑商/Boss</td><td>X房</td><td>农场镇</td><td>⭐⭐⭐⭐⭐</td></tr>
-            <tr><td>神秘钥匙O</td><td>黑商/Boss</td><td>O房</td><td>农场镇</td><td>⭐⭐⭐⭐</td></tr>
-            <tr><td>Lab三级凭证</td><td>黑商/任务</td><td>进入J-Lab</td><td>入口</td><td>⭐⭐⭐⭐⭐</td></tr>
-            <tr><td>Lab钥匙卡</td><td>X房/黑商</td><td>实验室特殊房间</td><td>J-Lab</td><td>⭐⭐⭐⭐</td></tr>
-            <tr><td>四骑士头盔×4</td><td>四大Boss</td><td>召唤隐藏Boss</td><td>风暴区</td><td>⭐⭐⭐⭐⭐</td></tr>
-        </table>
-    </section>
-
-    <footer>
-        <p><strong>Duckov Guide</strong> 是一个非官方的《逃离鸭科夫》粉丝攻略项目。所有游戏资产和商标归其各自所有者所有。</p>
-        <p>视频来源：B站UP主，本站仅作引用。欢迎自行截图替换占位。| 最后更新：2025年7月</p>
-    </footer>
+<h2>📹 全流程总览视频</h2>
+<div class="video-card"><div class="video-header">▶️ 全流程攻略（零号区 – 农场镇）</div><div class="video-embed"><iframe src="https://player.bilibili.com/player.html?bvid=BV1CosJzGEMW&page=1&high_quality=1&autoplay=0" allowfullscreen sandbox="allow-top-navigation allow-same-origin allow-forms allow-scripts"></iframe></div></div>
+<div class="video-card"><div class="video-header">▶️ 攻略合集（任务细节 / Boss 打法）</div><div class="video-embed"><iframe src="https://player.bilibili.com/player.html?bvid=BV1ZRs1zzE6q&page=1&high_quality=1&autoplay=0" allowfullscreen sandbox="allow-top-navigation allow-same-origin allow-forms allow-scripts"></iframe></div></div>
+<h2>🗺️ 攻略区域入口</h2>
+<div class="card-list">
+<a href="zero.html" class="card-link"><h3>🏚️ 零号区</h3><p>新手起步 · 任务一二</p></a>
+<a href="warehouse.html" class="card-link"><h3>📦 仓库区</h3><p>天赋与蓝图</p></a>
+<a href="farm.html" class="card-link"><h3>🌾 农场镇</h3><p>中期核心</p></a>
+<a href="jlab.html" class="card-link"><h3>🔬 J-Lab</h3><p>高回报高风险</p></a>
+<a href="storm.html" class="card-link"><h3>🌪️ 风暴区</h3><p>终局挑战</p></a>
 </div>
+<h2 id="boss-table">六、全Boss打法速查表</h2>
+<table><tr><th>Boss</th><th>地图</th><th>最低装备</th><th>核心打法</th><th>关键掉落</th></tr>
+<tr><td>矮鸭</td><td>零号区</td><td>霰弹枪</td><td>清护卫后围杀</td><td>矮人霰弹枪</td></tr>
+<tr><td>仓库区Boss</td><td>仓库区</td><td>4级头</td><td>货架掩体</td><td>地窖岔路钥匙</td></tr>
+<tr><td>农场镇多Boss</td><td>农场镇</td><td>5级头甲</td><td>逐个清理</td><td>神秘钥匙X/O</td></tr>
+<tr><td>电Boss</td><td>风暴区左上</td><td>5级头+电抗针</td><td>火AK紫弹</td><td>6级电抗头</td></tr>
+<tr><td>物理Boss</td><td>风暴区左下</td><td>5级头+黄针</td><td>燃烧弹风筝</td><td>6级物理甲</td></tr>
+<tr><td>火Boss</td><td>风暴区右上</td><td>火抗针</td><td>弱冰，远程</td><td>火系蓝图</td></tr>
+<tr><td>毒Boss</td><td>风暴区右下</td><td>抗毒针</td><td>站撸</td><td>6级毒抗甲</td></tr>
+<tr><td>口口口</td><td>风暴区祭坛</td><td>风暴枪+全针</td><td>60米点爆</td><td>空间核心</td></tr></table>
+<h2 id="keys-table">七、关键钥匙与道具速查</h2>
+<table><tr><th>钥匙/道具</th><th>获取</th><th>用途</th><th>地图</th><th>重要度</th></tr>
+<tr><td>L形房子钥匙</td><td>零号区搜刮/商人</td><td>灰房子</td><td>零号区</td><td>⭐⭐⭐⭐⭐</td></tr>
+<tr><td>灰房子后门钥匙卡</td><td>灰房子内</td><td>捷径+保险箱</td><td>零号区</td><td>⭐⭐⭐⭐</td></tr>
+<tr><td>地窖岔路钥匙</td><td>办公室/Boss</td><td>地道天赋NPC</td><td>仓库区</td><td>⭐⭐⭐⭐⭐</td></tr>
+<tr><td>仓库主管钥匙</td><td>Boss/搜刮</td><td>顶层房间</td><td>仓库区</td><td>⭐⭐⭐</td></tr>
+<tr><td>神秘钥匙X</td><td>黑商/Boss</td><td>X房</td><td>农场镇</td><td>⭐⭐⭐⭐⭐</td></tr>
+<tr><td>神秘钥匙O</td><td>黑商/Boss</td><td>O房</td><td>农场镇</td><td>⭐⭐⭐⭐</td></tr>
+<tr><td>Lab三级凭证</td><td>黑商/任务</td><td>进入J-Lab</td><td>入口</td><td>⭐⭐⭐⭐⭐</td></tr>
+<tr><td>Lab钥匙卡</td><td>X房/黑商</td><td>实验室特殊房间</td><td>J-Lab</td><td>⭐⭐⭐⭐</td></tr>
+<tr><td>四骑士头盔×4</td><td>四大Boss</td><td>召唤隐藏Boss</td><td>风暴区</td><td>⭐⭐⭐⭐⭐</td></tr></table>
+</div>
+<footer><p><strong>Duckov Guide</strong> 是非官方粉丝攻略。视频来源B站UP主。</p></footer>
 </body>
 </html>
+    
