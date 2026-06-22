@@ -1,1 +1,110 @@
-（J-Lab完整HTML内容占位）
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J-Lab实验室攻略 - 逃离鸭科夫</title>
+    <style>
+        :root {
+            --bg: #0b0f14; --card: #141a22; --text: #cfd4db;
+            --accent: #e2a82c; --border: #2a3040; --red: #f74e4e;
+            --green: #3ecf5c; --blue: #4da6ff;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.9; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+        nav {
+            background: var(--card); border-bottom: 1px solid var(--border);
+            padding: 12px 20px; display: flex; gap: 16px; flex-wrap: wrap;
+            position: sticky; top: 0; z-index: 100;
+        }
+        nav a { color: var(--text); text-decoration: none; font-size: 0.95rem; }
+        nav a:hover { color: var(--accent); }
+        nav strong { color: var(--accent); font-size: 1.1rem; }
+        h2 { font-size: 1.9rem; border-left: 5px solid var(--accent); padding-left: 16px; margin: 30px 0 20px; color: #f0d88a; }
+        h3 { font-size: 1.4rem; margin: 30px 0 12px; color: var(--accent); }
+        h4 { font-size: 1.15rem; margin: 20px 0 10px; color: #d4c090; }
+        .card {
+            background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+            padding: 26px 30px; margin: 22px 0;
+        }
+        .card p, .card li { margin: 8px 0; }
+        .card ul, .card ol { margin: 10px 0 10px 26px; }
+        .highlight { color: var(--accent); font-weight: 600; }
+        .danger { color: var(--red); font-weight: 600; }
+        .success { color: var(--green); font-weight: 600; }
+        .badge {
+            display: inline-block; background: var(--accent); color: #000; font-weight: 700;
+            padding: 3px 12px; border-radius: 5px; font-size: 0.85rem; margin-right: 8px;
+        }
+        .badge.red { background: var(--red); color: #fff; }
+        .warn-box {
+            background: #2a1a1a; border: 1px solid #4a2a2a; border-radius: 8px;
+            padding: 14px 18px; margin: 14px 0;
+        }
+        .warn-box strong { color: var(--red); }
+        .video-card {
+            background: #0a0f14; border: 1px solid var(--border); border-radius: 8px;
+            margin: 20px 0; overflow: hidden;
+        }
+        .video-header {
+            background: #111; padding: 10px 16px; font-size: 0.95rem;
+            display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border);
+        }
+        .video-embed {
+            position: relative; padding-bottom: 56.25%; height: 0;
+        }
+        .video-embed iframe {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;
+        }
+        .video-time-stamp {
+            background: var(--accent); color: #000; padding: 2px 8px; border-radius: 4px;
+            font-size: 0.8rem; font-weight: 600; margin-left: 6px;
+        }
+        footer { text-align: center; padding: 30px; font-size: 0.85rem; color: #667; border-top: 1px solid var(--border); margin-top: 40px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <strong>🔬 J-Lab</strong>
+        <a href="index.html">🏠 首页</a>
+        <a href="zero.html">零号区</a>
+        <a href="warehouse.html">仓库区</a>
+        <a href="farm.html">农场镇</a>
+        <a href="storm.html">风暴区</a>
+    </nav>
+
+    <div class="container">
+        <h2>四、J-Lab 实验室 —— 高回报高风险</h2>
+        <p><span class="badge red">推荐等级</span> 5-6级护甲</p>
+
+        <div class="card">
+            <h3>🗺️ 进入条件与机制</h3>
+            <div class="video-card">
+                <div class="video-header">▶️ Lab入口与电力室<span class="video-time-stamp">⏱ 25:00</span></div>
+                <div class="video-embed">
+                    <iframe src="https://player.bilibili.com/player.html?bvid=BV1CosJzGEMW&page=1&high_quality=1&autoplay=0&t=1500" allowfullscreen></iframe>
+                </div>
+            </div>
+            <ul>
+                <li>入口：零号区右下角（需仓库区主线完成）</li>
+                <li>凭证：Lab三级凭证（农场镇黑商8000卢布）</li>
+                <li><strong>备用电源：</strong>B1层电力室启动，否则B2一片漆黑</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>💰 物资亮点</h3>
+            <ul>
+                <li>显卡5-6张（B2服务器房）</li>
+                <li>黄头：1层红色区域固定刷新</li>
+                <li>黄甲：2层中心深处概率刷新</li>
+            </ul>
+            <div class="warn-box">
+                <strong>⚠️ 彩蛋警告：</strong>B2层“⚠”红色门可能传送回基地，进入前存好物品。
+            </div>
+        </div>
+    </div>
+    <footer><p><a href="index.html">返回首页</a></p></footer>
+</body>
+</html>

@@ -1,1 +1,195 @@
-（零号区完整HTML内容占位——实际使用时已嵌入完整代码）
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>零号区攻略 - 逃离鸭科夫</title>
+    <style>
+        :root {
+            --bg: #0b0f14; --card: #141a22; --text: #cfd4db;
+            --accent: #e2a82c; --border: #2a3040; --red: #f74e4e;
+            --green: #3ecf5c; --blue: #4da6ff;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.9; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+        nav {
+            background: var(--card); border-bottom: 1px solid var(--border);
+            padding: 12px 20px; display: flex; gap: 16px; flex-wrap: wrap;
+            position: sticky; top: 0; z-index: 100;
+        }
+        nav a { color: var(--text); text-decoration: none; font-size: 0.95rem; }
+        nav a:hover { color: var(--accent); }
+        nav strong { color: var(--accent); font-size: 1.1rem; }
+        h2 { font-size: 1.9rem; border-left: 5px solid var(--accent); padding-left: 16px; margin: 30px 0 20px; color: #f0d88a; }
+        h3 { font-size: 1.4rem; margin: 30px 0 12px; color: var(--accent); }
+        h4 { font-size: 1.15rem; margin: 20px 0 10px; color: #d4c090; }
+        .card {
+            background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+            padding: 26px 30px; margin: 22px 0;
+        }
+        .card p, .card li { margin: 8px 0; }
+        .card ul, .card ol { margin: 10px 0 10px 26px; }
+        .highlight { color: var(--accent); font-weight: 600; }
+        .danger { color: var(--red); font-weight: 600; }
+        .success { color: var(--green); font-weight: 600; }
+        .badge {
+            display: inline-block; background: var(--accent); color: #000; font-weight: 700;
+            padding: 3px 12px; border-radius: 5px; font-size: 0.85rem; margin-right: 8px;
+        }
+        .badge.red { background: var(--red); color: #fff; }
+        .badge.green { background: var(--green); color: #000; }
+        .badge.blue { background: var(--blue); color: #000; }
+        table { width: 100%; border-collapse: collapse; margin: 18px 0; }
+        th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+        th { background: #1a2230; color: var(--accent); font-weight: 700; }
+        .task-number {
+            display: inline-block; background: var(--accent); color: #000; width: 28px; height: 28px;
+            border-radius: 50%; text-align: center; line-height: 28px; font-weight: 700;
+            font-size: 0.9rem; margin-right: 8px;
+        }
+        .reward-box {
+            background: #1a2a1a; border: 1px solid #2a4a2a; border-radius: 8px;
+            padding: 14px 18px; margin: 14px 0;
+        }
+        .reward-box strong { color: var(--green); }
+        .tip-box {
+            background: #1a1a2a; border: 1px solid #2a2a4a; border-radius: 8px;
+            padding: 14px 18px; margin: 14px 0;
+        }
+        .tip-box strong { color: var(--blue); }
+        .video-card {
+            background: #0a0f14; border: 1px solid var(--border); border-radius: 8px;
+            margin: 20px 0; overflow: hidden;
+        }
+        .video-header {
+            background: #111; padding: 10px 16px; font-size: 0.95rem;
+            display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border);
+        }
+        .video-embed {
+            position: relative; padding-bottom: 56.25%; height: 0;
+        }
+        .video-embed iframe {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;
+        }
+        .video-time-stamp {
+            background: var(--accent); color: #000; padding: 2px 8px; border-radius: 4px;
+            font-size: 0.8rem; font-weight: 600; margin-left: 6px;
+        }
+        footer { text-align: center; padding: 30px; font-size: 0.85rem; color: #667; border-top: 1px solid var(--border); margin-top: 40px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <strong>🦆 零号区</strong>
+        <a href="index.html">🏠 首页</a>
+        <a href="warehouse.html">仓库区</a>
+        <a href="farm.html">农场镇</a>
+        <a href="jlab.html">J-Lab</a>
+        <a href="storm.html">风暴区</a>
+    </nav>
+
+    <div class="container">
+        <h2>一、零号区（Zone Zero）—— 新手起步</h2>
+        <p>初始区域，熟悉基础机制。<span class="badge">推荐等级</span> 无门槛</p>
+
+        <!-- 任务一 -->
+        <div class="card">
+            <h3><span class="task-number">1</span> 任务一：击杀红鸭子，获取切入刀</h3>
+            <p><strong>接取NPC：</strong>杰夫（安全屋外）</p>
+            <div class="video-card">
+                <div class="video-header">▶️ 杰夫接任务 & 红鸭子位置<span class="video-time-stamp">⏱ 00:35</span></div>
+                <div class="video-embed">
+                    <iframe src="https://player.bilibili.com/player.html?bvid=BV1CosJzGEMW&page=1&high_quality=1&autoplay=0&t=35" allowfullscreen></iframe>
+                </div>
+            </div>
+            <h4>📋 目标</h4>
+            <ul>
+                <li>前往<span class="highlight">左侧营地</span>（西侧，靠近断桥）</li>
+                <li>击杀<span class="danger">2只“红鸭子”</span></li>
+                <li>拾取<span class="highlight">“切入刀”</span> ×2 交给杰夫</li>
+            </ul>
+            <h4>⚔️ 战斗详解</h4>
+            <ul>
+                <li><strong>刷新点1：</strong>营地篝火旁（X:120, Y:340）</li>
+                <li><strong>刷新点2：</strong>破损卡车后（X:160, Y:360）</li>
+                <li><strong>前兆：</strong>红光闪烁（0.8秒前摇）→ 立刻<span class="highlight">翻滚躲避</span></li>
+                <li><strong>硬直：</strong>翻滚后2秒，近战攻击背部双倍伤害</li>
+            </ul>
+            <div class="tip-box"><strong>💡 提示：</strong>可用面包诱饵吸引后背偷袭。</div>
+            <div class="reward-box"><strong>🎁 奖励：</strong>卢布×500、经验×200、钥匙录入、储物箱+1格。</div>
+        </div>
+
+        <!-- 任务二 -->
+        <div class="card">
+            <h3><span class="task-number">2</span> 任务二：收集物资，解锁健身</h3>
+            <p><strong>接取NPC：</strong>杰夫（完成一后解锁）</p>
+            <div class="video-card">
+                <div class="video-header">▶️ 全部物品位置与购买器材<span class="video-time-stamp">⏱ 02:20</span></div>
+                <div class="video-embed">
+                    <iframe src="https://player.bilibili.com/player.html?bvid=BV1CosJzGEMW&page=1&high_quality=1&autoplay=0&t=140" allowfullscreen></iframe>
+                </div>
+            </div>
+            <h4>📋 目标</h4>
+            <ul>
+                <li>收集：<span class="highlight">肌肉鸭泥巴</span>、<span class="highlight">红条香烟</span>、<span class="highlight">鸭蛋</span>、<span class="highlight">苏打饼干</span> 各1</li>
+                <li>购买<span class="highlight">“健身器材”</span></li>
+            </ul>
+            <table>
+                <tr><th>物品</th><th>获取</th><th>位置</th></tr>
+                <tr><td>肌肉鸭泥巴</td><td>地面</td><td>河流沿岸泥滩</td></tr>
+                <tr><td>红条香烟</td><td>桌子</td><td>营地帐篷桌/灰房子电视柜</td></tr>
+                <tr><td>鸭蛋</td><td>鸟巢</td><td>5处树干鸟巢</td></tr>
+                <tr><td>苏打饼干</td><td>食品箱</td><td>蓝色塑料箱</td></tr>
+                <tr><td>健身器材</td><td>商人</td><td>安全屋售货机（300卢布）</td></tr>
+            </table>
+            <div class="reward-box"><strong>🎁 奖励：</strong>卢布×800、经验×350、健身功能（近战+10%、翻滚+15%）、解锁断桥修复。</div>
+        </div>
+
+        <!-- 探索 -->
+        <div class="card">
+            <h3>🗺️ 探索要点</h3>
+            <div class="video-card">
+                <div class="video-header">▶️ 灰房子/断桥/野外商人<span class="video-time-stamp">⏱ 04:50</span></div>
+                <div class="video-embed">
+                    <iframe src="https://player.bilibili.com/player.html?bvid=BV1CosJzGEMW&page=1&high_quality=1&autoplay=0&t=290" allowfullscreen></iframe>
+                </div>
+            </div>
+            <table>
+                <tr><th>地点</th><th>位置</th><th>重要度</th><th>说明</th></tr>
+                <tr><td>灰房子</td><td>西北营地东侧</td><td>⭐⭐⭐⭐⭐</td><td>需“L形房子钥匙”</td></tr>
+                <tr><td>断桥</td><td>地图中间偏西</td><td>⭐⭐⭐⭐</td><td>修复需3金属片+2木料</td></tr>
+                <tr><td>野外商人</td><td>地图中部偏右</td><td>⭐⭐⭐⭐</td><td>买卖任务材料</td></tr>
+            </table>
+        </div>
+
+        <!-- Boss -->
+        <div class="card">
+            <h3>👾 Boss：矮鸭（公路营地）</h3>
+            <div class="video-card">
+                <div class="video-header">▶️ 矮鸭Boss战<span class="video-time-stamp">⏱ 07:00</span></div>
+                <div class="video-embed">
+                    <iframe src="https://player.bilibili.com/player.html?bvid=BV1CosJzGEMW&page=1&high_quality=1&autoplay=0&t=420" allowfullscreen></iframe>
+                </div>
+            </div>
+            <ul>
+                <li><strong>位置：</strong>公路营地（右上角）</li>
+                <li><span class="danger">切勿硬冲！</span>2-3只黑鸭护卫</li>
+                <li><strong>打法：</strong>右下方推进→清杂兵→逐个引出黑鸭→最后Boss</li>
+                <li><strong>掉落：</strong>矮人霰弹枪、随机钥匙</li>
+            </ul>
+        </div>
+
+        <!-- 钥匙 -->
+        <div class="card">
+            <h3>🔑 重要钥匙</h3>
+            <ul>
+                <li><strong>L形房子钥匙：</strong>开灰房子（搜刮/商人）</li>
+                <li><strong>灰房子后门钥匙卡：</strong>捷径去矮鸭（灰房子内刷新）</li>
+                <li><strong>补给箱钥匙：</strong>仓库区获得，矮鸭信标处开箱5次</li>
+            </ul>
+        </div>
+    </div>
+    <footer><p><strong>Duckov Guide</strong> · <a href="index.html">返回首页</a></p></footer>
+</body>
+</html>

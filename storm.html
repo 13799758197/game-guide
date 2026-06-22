@@ -1,1 +1,133 @@
-（风暴区完整HTML内容占位）
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>风暴区攻略 - 逃离鸭科夫</title>
+    <style>
+        :root {
+            --bg: #0b0f14; --card: #141a22; --text: #cfd4db;
+            --accent: #e2a82c; --border: #2a3040; --red: #f74e4e;
+            --green: #3ecf5c; --blue: #4da6ff; --purple: #b98eff;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.9; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+        nav {
+            background: var(--card); border-bottom: 1px solid var(--border);
+            padding: 12px 20px; display: flex; gap: 16px; flex-wrap: wrap;
+            position: sticky; top: 0; z-index: 100;
+        }
+        nav a { color: var(--text); text-decoration: none; font-size: 0.95rem; }
+        nav a:hover { color: var(--accent); }
+        nav strong { color: var(--accent); font-size: 1.1rem; }
+        h2 { font-size: 1.9rem; border-left: 5px solid var(--accent); padding-left: 16px; margin: 30px 0 20px; color: #f0d88a; }
+        h3 { font-size: 1.4rem; margin: 30px 0 12px; color: var(--accent); }
+        h4 { font-size: 1.15rem; margin: 20px 0 10px; color: #d4c090; }
+        .card {
+            background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+            padding: 26px 30px; margin: 22px 0;
+        }
+        .card p, .card li { margin: 8px 0; }
+        .card ul, .card ol { margin: 10px 0 10px 26px; }
+        .highlight { color: var(--accent); font-weight: 600; }
+        .danger { color: var(--red); font-weight: 600; }
+        .success { color: var(--green); font-weight: 600; }
+        .badge {
+            display: inline-block; background: var(--accent); color: #000; font-weight: 700;
+            padding: 3px 12px; border-radius: 5px; font-size: 0.85rem; margin-right: 8px;
+        }
+        .badge.red { background: var(--red); color: #fff; }
+        .divider { border: none; border-top: 1px dashed var(--border); margin: 20px 0; }
+        .video-card {
+            background: #0a0f14; border: 1px solid var(--border); border-radius: 8px;
+            margin: 20px 0; overflow: hidden;
+        }
+        .video-header {
+            background: #111; padding: 10px 16px; font-size: 0.95rem;
+            display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border);
+        }
+        .video-embed {
+            position: relative; padding-bottom: 56.25%; height: 0;
+        }
+        .video-embed iframe {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;
+        }
+        .video-time-stamp {
+            background: var(--accent); color: #000; padding: 2px 8px; border-radius: 4px;
+            font-size: 0.8rem; font-weight: 600; margin-left: 6px;
+        }
+        footer { text-align: center; padding: 30px; font-size: 0.85rem; color: #667; border-top: 1px solid var(--border); margin-top: 40px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <strong>🌪️ 风暴区</strong>
+        <a href="index.html">🏠 首页</a>
+        <a href="zero.html">零号区</a>
+        <a href="warehouse.html">仓库区</a>
+        <a href="farm.html">农场镇</a>
+        <a href="jlab.html">J-Lab</a>
+    </nav>
+
+    <div class="container">
+        <h2>五、风暴区（Storm Zone）—— 终局挑战</h2>
+        <p><span class="badge red">推荐等级</span> 5-6级护甲 + 多种抗性针剂</p>
+
+        <div class="card">
+            <h3>🌩️ 四大Boss攻略</h3>
+            <div class="video-card">
+                <div class="video-header">▶️ 风暴区Boss总览<span class="video-time-stamp">⏱ 28:00</span></div>
+                <div class="video-embed">
+                    <iframe src="https://player.bilibili.com/player.html?bvid=BV1CosJzGEMW&page=1&high_quality=1&autoplay=0&t=1680" allowfullscreen></iframe>
+                </div>
+            </div>
+
+            <h4>⚡ 电Boss（左上）</h4>
+            <ul>
+                <li>装备：5级头甲、硬化针、电抗针</li>
+                <li>武器：火AK + 紫弹</li>
+                <li>注意躲避闪电球，扔雷需预判瞬移</li>
+                <li>掉落：6级电抗头盔</li>
+            </ul>
+            <hr class="divider">
+            <h4>🔩 物理Boss（左下）—— 弱火</h4>
+            <ul>
+                <li>装备：5级头甲、硬化针、黄针</li>
+                <li>特点：红弹秒护甲，绝不要正面交锋</li>
+                <li>打法：燃烧弹风筝，火AK远程消耗</li>
+                <li>掉落：6级物理抗性甲</li>
+            </ul>
+            <hr class="divider">
+            <h4>🔥 火Boss（右上）</h4>
+            <ul>
+                <li>弱冰属性武器，装备火抗针</li>
+                <li>远程15米外输出，避免近身火焰光环</li>
+            </ul>
+            <hr class="divider">
+            <h4>☠️ 毒Boss（右下）</h4>
+            <ul>
+                <li>必须抗毒针，黑DT/MCX站撸</li>
+                <li>掉落：6级毒抗甲（日常神器）</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>🛡️ 隐藏Boss：口口口（四骑士）</h3>
+            <ul>
+                <li>需集齐四头盔召唤，风暴枪极限距离点爆</li>
+                <li>掉落：空间核心、风暴枪蓝图</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>💎 空间晶体</h3>
+            <ul>
+                <li>风暴2天气快结束时出门打风暴怪</li>
+                <li>碎片合成，集齐5个碎片=1个晶体（+50HP）</li>
+            </ul>
+        </div>
+    </div>
+    <footer><p><a href="index.html">返回首页</a></p></footer>
+</body>
+</html>

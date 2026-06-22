@@ -1,1 +1,147 @@
-（农场镇完整HTML内容占位）
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>农场镇攻略 - 逃离鸭科夫</title>
+    <style>
+        :root {
+            --bg: #0b0f14; --card: #141a22; --text: #cfd4db;
+            --accent: #e2a82c; --border: #2a3040; --red: #f74e4e;
+            --green: #3ecf5c; --blue: #4da6ff;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.9; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+        nav {
+            background: var(--card); border-bottom: 1px solid var(--border);
+            padding: 12px 20px; display: flex; gap: 16px; flex-wrap: wrap;
+            position: sticky; top: 0; z-index: 100;
+        }
+        nav a { color: var(--text); text-decoration: none; font-size: 0.95rem; }
+        nav a:hover { color: var(--accent); }
+        nav strong { color: var(--accent); font-size: 1.1rem; }
+        h2 { font-size: 1.9rem; border-left: 5px solid var(--accent); padding-left: 16px; margin: 30px 0 20px; color: #f0d88a; }
+        h3 { font-size: 1.4rem; margin: 30px 0 12px; color: var(--accent); }
+        h4 { font-size: 1.15rem; margin: 20px 0 10px; color: #d4c090; }
+        .card {
+            background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+            padding: 26px 30px; margin: 22px 0;
+        }
+        .card p, .card li { margin: 8px 0; }
+        .card ul, .card ol { margin: 10px 0 10px 26px; }
+        .highlight { color: var(--accent); font-weight: 600; }
+        .danger { color: var(--red); font-weight: 600; }
+        .success { color: var(--green); font-weight: 600; }
+        .badge {
+            display: inline-block; background: var(--accent); color: #000; font-weight: 700;
+            padding: 3px 12px; border-radius: 5px; font-size: 0.85rem; margin-right: 8px;
+        }
+        .badge.red { background: var(--red); color: #fff; }
+        .task-number {
+            display: inline-block; background: var(--accent); color: #000; width: 28px; height: 28px;
+            border-radius: 50%; text-align: center; line-height: 28px; font-weight: 700;
+            font-size: 0.9rem; margin-right: 8px;
+        }
+        .reward-box {
+            background: #1a2a1a; border: 1px solid #2a4a2a; border-radius: 8px;
+            padding: 14px 18px; margin: 14px 0;
+        }
+        .reward-box strong { color: var(--green); }
+        .tip-box {
+            background: #1a1a2a; border: 1px solid #2a2a4a; border-radius: 8px;
+            padding: 14px 18px; margin: 14px 0;
+        }
+        .tip-box strong { color: var(--blue); }
+        .video-card {
+            background: #0a0f14; border: 1px solid var(--border); border-radius: 8px;
+            margin: 20px 0; overflow: hidden;
+        }
+        .video-header {
+            background: #111; padding: 10px 16px; font-size: 0.95rem;
+            display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border);
+        }
+        .video-embed {
+            position: relative; padding-bottom: 56.25%; height: 0;
+        }
+        .video-embed iframe {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;
+        }
+        .video-time-stamp {
+            background: var(--accent); color: #000; padding: 2px 8px; border-radius: 4px;
+            font-size: 0.8rem; font-weight: 600; margin-left: 6px;
+        }
+        footer { text-align: center; padding: 30px; font-size: 0.85rem; color: #667; border-top: 1px solid var(--border); margin-top: 40px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <strong>🌾 农场镇</strong>
+        <a href="index.html">🏠 首页</a>
+        <a href="zero.html">零号区</a>
+        <a href="warehouse.html">仓库区</a>
+        <a href="jlab.html">J-Lab</a>
+        <a href="storm.html">风暴区</a>
+    </nav>
+
+    <div class="container">
+        <h2>三、农场镇（Farm Town）—— 中期核心</h2>
+        <p><span class="badge red">推荐等级</span> 4级以上护甲</p>
+
+        <div class="card">
+            <h3><span class="task-number">🔓</span> 如何从仓库区进入农场镇</h3>
+            <div class="video-card">
+                <div class="video-header">▶️ 铁门与炸弹演示<span class="video-time-stamp">⏱ 16:00</span></div>
+                <div class="video-embed">
+                    <iframe src="https://player.bilibili.com/player.html?bvid=BV1CosJzGEMW&page=1&high_quality=1&autoplay=0&t=960" allowfullscreen></iframe>
+                </div>
+            </div>
+            <ol>
+                <li>仓库区<span class="highlight">左侧边缘</span>找到标有"Farm Route"的铁门</li>
+                <li>需<span class="highlight">炸弹</span>（火药×3+金属片×2+引信）炸开</li>
+                <li>放置后远离15米引爆</li>
+            </ol>
+        </div>
+
+        <div class="card">
+            <h3>🏠 XO房 —— 顶级物资</h3>
+            <div class="video-card">
+                <div class="video-header">▶️ X房与O房位置及物资<span class="video-time-stamp">⏱ 18:00</span></div>
+                <div class="video-embed">
+                    <iframe src="https://player.bilibili.com/player.html?bvid=BV1CosJzGEMW&page=1&high_quality=1&autoplay=0&t=1080" allowfullscreen></iframe>
+                </div>
+            </div>
+            <ul>
+                <li><strong>X房（红顶）：</strong>电话亭东50米，显卡、Lab钥匙卡</li>
+                <li><strong>O房（蓝顶）：</strong>电话亭西40米，高级武器配件</li>
+                <li>钥匙：黑商购买或Boss掉落</li>
+            </ul>
+            <div class="reward-box"><strong>🎁 X房收益：</strong>显卡（高价值）、Lab钥匙卡（必备）。</div>
+        </div>
+
+        <div class="card">
+            <h3>🛒 农场镇黑商</h3>
+            <div class="video-card">
+                <div class="video-header">▶️ 黑商位置与商品<span class="video-time-stamp">⏱ 20:10</span></div>
+                <div class="video-embed">
+                    <iframe src="https://player.bilibili.com/player.html?bvid=BV1CosJzGEMW&page=1&high_quality=1&autoplay=0&t=1210" allowfullscreen></iframe>
+                </div>
+            </div>
+            <ul>
+                <li>位置：钓鱼码头左转上坡小木屋</li>
+                <li>售卖：高级武器、子弹、钥匙X/O、Lab凭证</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>⚠️ 注意事项</h3>
+            <ul>
+                <li>敌人3-4级穿甲弹，护甲消耗快</li>
+                <li>多个Boss共存，注意听声辨位</li>
+                <li>中央电话亭为安全区</li>
+            </ul>
+        </div>
+    </div>
+    <footer><p><a href="index.html">返回首页</a></p></footer>
+</body>
+</html>
