@@ -1,513 +1,867 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Escape from Duckov (Duckov.help) - Unofficial game guide with interactive maps, quests, ammo charts, and beginner tips.">
-    <title>Duckov Guide - Maps, Quests, Ammo & Tips</title>
+    <title>逃离鸭科夫 - 完整任务流程攻略</title>
     <style>
         :root {
-            --bg-primary: #0d1117;
-            --bg-secondary: #161b22;
-            --bg-card: #21262d;
-            --text-primary: #c9d1d9;
-            --text-secondary: #8b949e;
-            --accent: #d2991d;   /* duck yellow */
-            --accent-hover: #e9b13b;
-            --border: #30363d;
-            --header-height: 64px;
+            --bg: #0b0f14;
+            --card: #141a22;
+            --text: #cfd4db;
+            --accent: #e2a82c;
+            --accent2: #f0c040;
+            --border: #2a3040;
+            --red: #f74e4e;
+            --green: #3ecf5c;
+            --blue: #4da6ff;
+            --purple: #b98eff;
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
-            background-color: var(--bg-primary);
-            color: var(--text-primary);
-            line-height: 1.6;
+            background: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
+            line-height: 1.9;
         }
-        a { color: var(--accent); text-decoration: none; }
-        a:hover { color: var(--accent-hover); }
-        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .container { max-width: 960px; margin: 0 auto; padding: 20px; }
 
-        /* Header */
-        header {
-            background-color: var(--bg-secondary);
+        /* 顶部导航 */
+        .top-bar {
+            background: var(--card);
             border-bottom: 1px solid var(--border);
+            padding: 12px 26px;
+            display: flex;
+            align-items: center;
+            gap: 22px;
             position: sticky;
             top: 0;
             z-index: 100;
-            height: var(--header-height);
-            display: flex;
-            align-items: center;
+            flex-wrap: wrap;
         }
-        header .container {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            width: 100%;
-        }
-        .logo { display: flex; align-items: center; gap: 10px; font-size: 1.5rem; font-weight: 700; }
-        .logo-icon { font-size: 2rem; }
-        nav ul { display: flex; list-style: none; gap: 24px; }
-        nav a { font-size: 0.95rem; font-weight: 500; color: var(--text-secondary); transition: color 0.2s; }
-        nav a:hover, nav a.active { color: var(--accent); }
-        .header-actions { display: flex; align-items: center; gap: 12px; }
-        .header-actions input {
-            background-color: var(--bg-primary);
-            border: 1px solid var(--border);
-            padding: 6px 12px;
-            border-radius: 6px;
-            color: var(--text-primary);
-            font-size: 0.9rem;
-            width: 200px;
-        }
-        .header-actions input:focus { outline: none; border-color: var(--accent); }
-        #mobile-menu-btn {
-            display: none;
-            background: none;
-            border: none;
-            color: var(--text-primary);
-            font-size: 1.8rem;
-            cursor: pointer;
-        }
+        .top-bar a { color: var(--text); text-decoration: none; font-size: 0.95rem; white-space: nowrap; }
+        .top-bar a:hover { color: var(--accent); }
+        .top-bar strong { color: var(--accent); font-size: 1.1rem; }
 
-        /* Hero */
-        #hero {
-            background: linear-gradient(135deg, #1b2a1e 0%, #0d1117 100%);
-            padding: 80px 20px;
+        /* 标题区 */
+        .hero {
             text-align: center;
+            padding: 60px 20px 40px;
             border-bottom: 1px solid var(--border);
+            background: linear-gradient(180deg, rgba(226,168,44,0.05) 0%, transparent 100%);
         }
-        #hero h1 { font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: 16px; }
-        #hero p { font-size: 1.2rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto 30px; }
-        .search-hero {
+        .hero h1 { font-size: 2.7rem; margin-bottom: 10px; letter-spacing: 1px; }
+        .hero p { color: #8899aa; font-size: 1.1rem; }
+
+        /* 内容区 */
+        section { margin: 50px 0; }
+        h2 {
+            font-size: 1.9rem;
+            border-left: 5px solid var(--accent);
+            padding-left: 16px;
+            margin-bottom: 24px;
+            color: #f0d88a;
+        }
+        h3 {
+            font-size: 1.4rem;
+            margin: 30px 0 12px;
+            color: var(--accent);
             display: flex;
-            max-width: 500px;
-            margin: 0 auto;
+            align-items: center;
+            gap: 8px;
         }
-        .search-hero input {
-            flex: 1;
-            padding: 14px 20px;
-            border: 1px solid var(--border);
-            border-radius: 8px 0 0 8px;
-            background-color: var(--bg-secondary);
-            color: var(--text-primary);
-            font-size: 1rem;
-        }
-        .search-hero button {
-            background-color: var(--accent);
-            color: #000;
-            border: none;
-            padding: 0 24px;
-            font-size: 1rem;
-            font-weight: bold;
-            border-radius: 0 8px 8px 0;
-            cursor: pointer;
-            transition: background-color 0.2s;
-        }
-        .search-hero button:hover { background-color: var(--accent-hover); }
+        h4 { font-size: 1.15rem; margin: 22px 0 10px; color: #d4c090; }
+        h5 { font-size: 1.05rem; margin: 16px 0 6px; color: #c0b888; }
 
-        /* Sections */
-        section { padding: 60px 0; border-bottom: 1px solid var(--border); }
-        section h2 { font-size: 2rem; margin-bottom: 10px; position: relative; display: inline-block; }
-        section h2::after {
-            content: '';
-            position: absolute;
-            bottom: -4px;
-            left: 0;
-            width: 50%;
-            height: 3px;
-            background-color: var(--accent);
-        }
-        .section-desc { color: var(--text-secondary); margin-bottom: 30px; font-size: 1.1rem; }
-
-        /* Cards Grid */
-        .cards-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-            margin-top: 20px;
-        }
         .card {
-            background-color: var(--bg-card);
+            background: var(--card);
             border: 1px solid var(--border);
             border-radius: 12px;
-            padding: 25px;
-            transition: transform 0.2s, box-shadow 0.2s;
+            padding: 26px 30px;
+            margin: 22px 0;
         }
-        .card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(210,153,29,0.1); border-color: var(--accent); }
-        .card h3 { margin-bottom: 10px; font-size: 1.4rem; }
-        .card p { color: var(--text-secondary); }
-        .card .card-link { display: inline-block; margin-top: 15px; font-weight: 500; }
+        .card p { margin: 10px 0; }
+        .card ul, .card ol { margin: 10px 0 10px 26px; }
+        .card li { margin: 8px 0; }
 
-        /* Map specific */
-        .map-container {
-            position: relative;
+        .highlight { color: var(--accent); font-weight: 600; }
+        .danger { color: var(--red); font-weight: 600; }
+        .success { color: var(--green); font-weight: 600; }
+        .info { color: var(--blue); font-weight: 600; }
+        .purple { color: var(--purple); font-weight: 600; }
+
+        .badge {
+            display: inline-block;
+            background: var(--accent);
+            color: #000;
+            font-weight: 700;
+            padding: 3px 12px;
+            border-radius: 5px;
+            font-size: 0.85rem;
+            margin-right: 8px;
+        }
+        .badge.red { background: var(--red); color: #fff; }
+        .badge.green { background: var(--green); color: #000; }
+        .badge.blue { background: var(--blue); color: #000; }
+        .badge.purple { background: var(--purple); color: #000; }
+
+        table {
             width: 100%;
-            background-color: #1a3322;
-            background-image: 
-                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px),
-                radial-gradient(circle at 20% 30%, #2a4e2c 0%, transparent 50%),
-                radial-gradient(circle at 80% 70%, #2a4e2c 0%, transparent 50%);
-            background-size: 30px 30px, 30px 30px, 100% 100%, 100% 100%;
-            border-radius: 8px;
-            margin: 30px 0;
-            height: 0;
-            padding-bottom: 50%;
+            border-collapse: collapse;
+            margin: 18px 0;
+        }
+        th, td {
+            text-align: left;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+        }
+        th { background: #1a2230; color: var(--accent); font-weight: 700; font-size: 0.95rem; }
+        tr:hover { background: rgba(226,168,44,0.04); }
+
+        .toc {
+            background: var(--card);
             border: 1px solid var(--border);
-            overflow: hidden;
+            border-radius: 10px;
+            padding: 24px 30px;
+            margin: 28px 0;
         }
-        .marker {
-            position: absolute;
-            display: block;
-            width: 20px;
-            height: 20px;
-            background-color: var(--accent);
-            border: 2px solid #fff;
+        .toc summary { font-size: 1.25rem; font-weight: 700; cursor: pointer; color: var(--accent); }
+        .toc ol { margin-top: 14px; padding-left: 22px; }
+        .toc li { margin: 6px 0; }
+        .toc a { color: var(--text); text-decoration: none; }
+        .toc a:hover { color: var(--accent); }
+
+        .task-number {
+            display: inline-block;
+            background: var(--accent);
+            color: #000;
+            width: 28px;
+            height: 28px;
             border-radius: 50%;
-            transform: translate(-50%, -50%);
-            cursor: pointer;
-            animation: pulse 2s infinite;
-            box-shadow: 0 0 10px rgba(210,153,29,0.8);
-            z-index: 5;
-        }
-        @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(210,153,29,0.7); }
-            70% { box-shadow: 0 0 0 10px rgba(210,153,29,0); }
-            100% { box-shadow: 0 0 0 0 rgba(210,153,29,0); }
-        }
-        .marker::after {
-            content: attr(data-tooltip);
-            position: absolute;
-            bottom: calc(100% + 5px);
-            left: 50%;
-            transform: translateX(-50%);
-            background-color: var(--bg-secondary);
-            color: var(--text-primary);
-            padding: 4px 8px;
-            border-radius: 4px;
-            font-size: 0.8rem;
-            white-space: nowrap;
-            opacity: 0;
-            transition: opacity 0.2s;
-            pointer-events: none;
-        }
-        .marker:hover::after { opacity: 1; }
-
-        /* Ammo table */
-        .ammo-table-wrapper { overflow-x: auto; margin-top: 20px; }
-        table { width: 100%; border-collapse: collapse; background-color: var(--bg-card); border-radius: 8px; overflow: hidden; }
-        th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--border); }
-        th { background-color: var(--bg-secondary); font-weight: 600; color: var(--accent); text-transform: uppercase; font-size: 0.9rem; }
-        tr:hover { background-color: rgba(210,153,29,0.05); }
-        td:last-child { color: var(--accent); font-weight: 500; }
-
-        /* Footer */
-        footer {
-            background-color: var(--bg-secondary);
-            padding: 30px 20px;
             text-align: center;
+            line-height: 28px;
+            font-weight: 700;
             font-size: 0.9rem;
-            color: var(--text-secondary);
-            border-top: 1px solid var(--border);
+            margin-right: 8px;
         }
-        footer a { color: var(--text-secondary); }
-        footer a:hover { color: var(--accent); }
 
-        /* Responsive */
-        @media (max-width: 768px) {
-            nav { display: none; position: absolute; top: var(--header-height); left: 0; width: 100%; background-color: var(--bg-secondary); border-bottom: 1px solid var(--border); }
-            nav.open { display: block; }
-            nav ul { flex-direction: column; gap: 0; }
-            nav ul li a { display: block; padding: 12px 20px; border-top: 1px solid var(--border); }
-            #mobile-menu-btn { display: block; }
-            .header-actions input { display: none; }
-            .header-actions { flex-grow: 1; justify-content: flex-end; }
-            .search-hero { flex-direction: column; }
-            .search-hero input { border-radius: 8px; margin-bottom: 10px; }
-            .search-hero button { border-radius: 8px; padding: 12px; }
+        .reward-box {
+            background: #1a2a1a;
+            border: 1px solid #2a4a2a;
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin: 14px 0;
+        }
+        .reward-box strong { color: var(--green); }
+
+        .tip-box {
+            background: #1a1a2a;
+            border: 1px solid #2a2a4a;
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin: 14px 0;
+        }
+        .tip-box strong { color: var(--blue); }
+
+        .warn-box {
+            background: #2a1a1a;
+            border: 1px solid #4a2a2a;
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin: 14px 0;
+        }
+        .warn-box strong { color: var(--red); }
+
+        .divider {
+            border: none;
+            border-top: 1px dashed var(--border);
+            margin: 20px 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 36px 20px;
+            font-size: 0.85rem;
+            color: #667788;
+            border-top: 1px solid var(--border);
+            margin-top: 50px;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 1.8rem; }
+            h2 { font-size: 1.4rem; }
+            .card { padding: 18px 16px; }
+            table { font-size: 0.85rem; }
+            th, td { padding: 8px 10px; }
         }
     </style>
 </head>
 <body>
-    <header>
-        <div class="container">
-            <div class="logo">
-                <span class="logo-icon">🦆</span>
-                <span class="logo-text">Duckov Guide</span>
+
+<!-- ===== 顶部导航 ===== -->
+<div class="top-bar">
+    <strong>🦆 Duckov Guide</strong>
+    <a href="#">首页</a>
+    <a href="#s1">零号区</a>
+    <a href="#s2">仓库区</a>
+    <a href="#s3">农场镇</a>
+    <a href="#s4">J-Lab</a>
+    <a href="#s5">风暴区</a>
+    <a href="#s6">Boss速查</a>
+    <a href="#s7">钥匙速查</a>
+</div>
+
+<!-- ===== 标题 ===== -->
+<div class="hero">
+    <h1>《逃离鸭科夫》完整任务流程攻略</h1>
+    <p>涵盖全部地图 · 每个任务详细步骤 · Boss打法 · 资源点 · 钥匙获取 —— 手把手带你通关</p>
+</div>
+
+<div class="container">
+
+    <!-- ===== 目录 ===== -->
+    <details class="toc" open>
+        <summary>📖 目录（点击展开/收起）</summary>
+        <ol>
+            <li><a href="#s1">零号区（Zone Zero）—— 新手起步</a>
+                <ol>
+                    <li><a href="#s1-t1">任务一：击杀红鸭子，获取切入刀</a></li>
+                    <li><a href="#s1-t2">任务二：收集物资，解锁健身功能</a></li>
+                    <li><a href="#s1-t3">零号区探索要点</a></li>
+                    <li><a href="#s1-t4">Boss：矮鸭</a></li>
+                    <li><a href="#s1-t5">零号区重要钥匙</a></li>
+                </ol>
+            </li>
+            <li><a href="#s2">仓库区（Warehouse District）—— 天赋与蓝图</a>
+                <ol>
+                    <li><a href="#s2-t1">任务：解锁地道NPC与天赋树</a></li>
+                    <li><a href="#s2-t2">仓库区探索要点</a></li>
+                    <li><a href="#s2-t3">Boss：仓库区Boss</a></li>
+                </ol>
+            </li>
+            <li><a href="#s3">农场镇（Farm Town）—— 中期核心</a>
+                <ol>
+                    <li><a href="#s3-t1">如何从仓库区进入农场镇</a></li>
+                    <li><a href="#s3-t2">XO房顶级物资</a></li>
+                    <li><a href="#s3-t3">关键NPC商人</a></li>
+                    <li><a href="#s3-t4">农场镇注意事项</a></li>
+                </ol>
+            </li>
+            <li><a href="#s4">J-Lab 实验室 —— 高回报高风险</a>
+                <ol>
+                    <li><a href="#s4-t1">进入条件与备用电源</a></li>
+                    <li><a href="#s4-t2">物资亮点与彩蛋</a></li>
+                </ol>
+            </li>
+            <li><a href="#s5">风暴区（Storm Zone）—— 终局挑战</a>
+                <ol>
+                    <li><a href="#s5-t1">四大Boss详细攻略</a></li>
+                    <li><a href="#s5-t2">隐藏Boss：口口口（四骑士）</a></li>
+                    <li><a href="#s5-t3">空间晶体获取</a></li>
+                </ol>
+            </li>
+            <li><a href="#s6">全Boss打法速查表</a></li>
+            <li><a href="#s7">关键钥匙与道具速查表</a></li>
+        </ol>
+    </details>
+
+    <!-- ==================== 零号区 ==================== -->
+    <section id="s1">
+        <h2>一、零号区（Zone Zero）—— 新手起步</h2>
+        <p>作为游戏的初始区域，零号区承担着新手引导和前期积累的重任。在这里你需要熟悉射击、翻滚、搜刮、撤离等基础机制。<span class="badge">推荐等级</span> 无门槛</p>
+
+        <!-- 任务一 -->
+        <div class="card" id="s1-t1">
+            <h3><span class="task-number">1</span> 任务一：击杀红鸭子，获取切入刀</h3>
+            <p><strong>接取NPC：</strong>杰夫（Jeff）—— 零号区安全屋外的初始NPC，外观为穿着工装背心的中年男性，所有玩家出生后对话即可激活此任务。</p>
+            
+            <h4>📋 任务目标</h4>
+            <ul>
+                <li>前往零号区<span class="highlight">左侧营地</span>（地图西侧，靠近断桥方向）</li>
+                <li>找到并击杀 <span class="danger">2只"红鸭子"（暴走拾荒者）</span></li>
+                <li>拾取它们掉落的 <span class="highlight">"切入刀"</span> ×2</li>
+                <li>返回安全屋交给杰夫</li>
+            </ul>
+
+            <h4>📍 红鸭子具体位置</h4>
+            <ul>
+                <li><strong>固定刷新点1：</strong>左侧营地篝火堆旁（坐标约 X:120, Y:340）—— 这里必定刷新1只</li>
+                <li><strong>固定刷新点2：</strong>营地东侧破损卡车后方（坐标约 X:160, Y:360）—— 概率刷新1只</li>
+                <li><strong>巡逻范围：</strong>第2只可能在营地周边30米范围内巡逻，若卡车后未发现，请在附近搜索</li>
+            </ul>
+
+            <h4>⚔️ 红鸭子战斗详解</h4>
+            <ul>
+                <li><strong>外观识别：</strong>红色羽毛覆盖全身，体型比普通鸭子大一圈，双眼发红光</li>
+                <li><strong>攻击模式：</strong>
+                    <ul>
+                        <li>近身时会先发出<span class="danger">红光闪烁</span>（约0.8秒前摇）→ 随后发动冲刺撞击，伤害约35-50点</li>
+                        <li>远距离时会投掷小型爆炸物，爆炸范围约3米，伤害40点</li>
+                    </ul>
+                </li>
+                <li><strong>应对技巧：</strong>
+                    <ul>
+                        <li><span class="highlight">红光闪烁时立刻翻滚躲避</span>（双击方向键或按Shift+方向）—— 这是练习翻滚机制的最佳时机</li>
+                        <li>翻滚后红鸭子会有约2秒的硬直，此时用近战武器攻击其背部可造成双倍伤害</li>
+                        <li>若使用枪械，建议用霰弹枪近距离射击头部，1-2发即可击倒</li>
+                        <li><span class="danger">不要试图站撸</span>—— 新手护甲无法承受连续撞击</li>
+                    </ul>
+                </li>
+                <li><strong>切入刀掉落：</strong>每只红鸭子死亡后100%掉落1把切入刀，直接拾取即可。注意：切入刀占用背包1格，背包空间不足时无法拾取。</li>
+            </ul>
+
+            <div class="tip-box">
+                <strong>💡 新手提示：</strong>如果打不过红鸭子，可以先在营地外围搜刮一些基础装备（如木棍、简易护甲片），提升生存能力后再挑战。此外，可以带一只"面包诱饵"放在地上，红鸭子会被吸引过去啄食，此时从背后偷袭最为安全。
             </div>
-            <nav id="nav-menu">
+
+            <div class="reward-box">
+                <strong>🎁 任务奖励：</strong>
                 <ul>
-                    <li><a href="#maps" class="active">Maps</a></li>
-                    <li><a href="#quests">Quests</a></li>
-                    <li><a href="#ammo">Ammo</a></li>
-                    <li><a href="#guide">Guide</a></li>
-                    <li><a href="#news">News</a></li>
+                    <li>卢布 ×500</li>
+                    <li>经验值 ×200</li>
+                    <li>解锁：<span class="highlight">可重复使用的钥匙录入功能</span>（此后可将一次性钥匙录入为永久使用）</li>
+                    <li>解锁：安全屋储物箱扩展1格</li>
                 </ul>
-            </nav>
-            <div class="header-actions">
-                <input type="text" placeholder="Search..." id="search-input" aria-label="Search">
-                <button id="mobile-menu-btn" aria-label="Toggle menu">☰</button>
             </div>
         </div>
-    </header>
 
-    <section id="hero">
-        <h1>Escape from Duckov Guide Hub</h1>
-        <p>Master the harsh world of Duckov with our detailed maps, quest walkthroughs, ammo charts, and beginner survival tips.</p>
-        <div class="search-hero">
-            <input type="text" placeholder="Search for maps, quests, ammo...">
-            <button type="button" id="hero-search-btn">Search</button>
+        <!-- 任务二 -->
+        <div class="card" id="s1-t2">
+            <h3><span class="task-number">2</span> 任务二：收集物资，解锁健身功能</h3>
+            <p><strong>接取NPC：</strong>杰夫（完成"任务一"后自动解锁）</p>
+
+            <h4>📋 任务目标</h4>
+            <ul>
+                <li>收集以下4种物品各1个：
+                    <ul>
+                        <li><span class="highlight">肌肉鸭泥巴</span> ×1</li>
+                        <li><span class="highlight">红条香烟</span> ×1</li>
+                        <li><span class="highlight">鸭蛋</span> ×1</li>
+                        <li><span class="highlight">苏打饼干</span> ×1</li>
+                    </ul>
+                </li>
+                <li>前往商人处购买 <span class="highlight">"健身器材"</span> ×1</li>
+                <li>将所有物品交给杰夫</li>
+            </ul>
+
+            <h4>📍 各物品获取详细指南</h4>
+            <table>
+                <thead>
+                    <tr><th>物品</th><th>获取方式</th><th>具体位置</th><th>备注</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>肌肉鸭泥巴</strong></td>
+                        <td>搜刮地面</td>
+                        <td>零号区河流沿岸的泥滩地带（地图南侧，靠近水域的棕色地面）</td>
+                        <td>刷新率中等，约40%。若未找到，退出重进可刷新地图物品</td>
+                    </tr>
+                    <tr>
+                        <td><strong>红条香烟</strong></td>
+                        <td>搜刮桌子/柜子</td>
+                        <td>左侧营地帐篷内的木桌上；或灰房子一楼电视柜上</td>
+                        <td>也可在野外商人的货架上概率购买</td>
+                    </tr>
+                    <tr>
+                        <td><strong>鸭蛋</strong></td>
+                        <td>搜刮鸟巢</td>
+                        <td>零号区各处树干上的鸟巢（共约5处，每处概率刷新）</td>
+                        <td>鸟巢位置：营地东侧大树×1、灰房子后院×1、断桥旁枯树×1、集装箱区×1、安全屋后方×1</td>
+                    </tr>
+                    <tr>
+                        <td><strong>苏打饼干</strong></td>
+                        <td>搜刮食品箱</td>
+                        <td>零号区各处食品补给箱（蓝色塑料箱，通常靠墙放置）</td>
+                        <td>也可在野外商人处以50卢布直接购买</td>
+                    </tr>
+                    <tr>
+                        <td><strong>健身器材</strong></td>
+                        <td>商人购买</td>
+                        <td>零号区安全屋内的基础商人（杰夫旁边的自动售货机）</td>
+                        <td>售价300卢布，确保身上有足够现金</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="reward-box">
+                <strong>🎁 任务奖励：</strong>
+                <ul>
+                    <li>卢布 ×800</li>
+                    <li>经验值 ×350</li>
+                    <li>解锁：<span class="highlight">健身功能</span>（可在安全屋内使用健身器材，永久提升近战伤害+10%、翻滚距离+15%）</li>
+                    <li>解锁：后续任务——"断桥修复"</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 零号区探索 -->
+        <div class="card" id="s1-t3">
+            <h3>🗺️ 零号区探索要点</h3>
+            <table>
+                <thead>
+                    <tr><th>地点</th><th>位置</th><th>重要程度</th><th>说明</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>灰房子</strong></td>
+                        <td>西北营地东侧公路旁</td>
+                        <td>⭐⭐⭐⭐⭐</td>
+                        <td>零号区首选顶级物资点。需要<strong>"L形房子钥匙"</strong>开门。内部固定刷新武器配件、医疗包、稀有材料。录入钥匙后每次出行务必光顾。</td>
+                    </tr>
+                    <tr>
+                        <td><strong>断桥</strong></td>
+                        <td>地图中间偏西</td>
+                        <td>⭐⭐⭐⭐</td>
+                        <td>修复需要<strong>3块金属片 + 2块木料</strong>（金属片可通过分解剪刀、铁锤等工具获得）。修复后可通往对岸新区域，内有额外物资点和捷径。</td>
+                    </tr>
+                    <tr>
+                        <td><strong>集装箱区</strong></td>
+                        <td>地堡入口前方</td>
+                        <td>⭐⭐⭐</td>
+                        <td>后期解锁传送点后可能成为传送目的地，建议顺便检查搜刮。集装箱内部概率刷新武器箱。</td>
+                    </tr>
+                    <tr>
+                        <td><strong>野外商人</strong></td>
+                        <td>地图中部偏右，靠近公路</td>
+                        <td>⭐⭐⭐⭐</td>
+                        <td>售卖丙烷、钢笔等中后期任务和基地建设材料。还可以直接向他出售物资腾空背包（回收价略低于安全屋商人，但胜在方便）。</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Boss -->
+        <div class="card" id="s1-t4">
+            <h3>👾 Boss：矮鸭（公路营地 Boss）</h3>
+            <ul>
+                <li><strong>位置：</strong>公路营地固定刷新（地图右上角，靠近公路的大型营地）。</li>
+                <li><span class="danger">切勿硬冲！</span> Boss 身边有2-3只"黑鸭"（雇佣兵），装备精良，直接冲锋等于送死。</li>
+                <li><strong>推荐打法（逐步清理）：</strong>
+                    <ol>
+                        <li>从营地<strong>右下方</strong>沿公路缓慢推进，利用路边的废弃车辆作为掩体</li>
+                        <li>先清理营地外围的普通杂兵（约4-5只），使用消音武器避免惊动Boss</li>
+                        <li>将黑鸭雇佣兵<strong>逐个引出</strong>—— 可投掷石子（按G键）吸引其注意力</li>
+                        <li>每引出一只黑鸭就用集中火力消灭，注意其护甲较厚，建议瞄准头部</li>
+                        <li>所有护卫清理完毕后，最后对付Boss矮鸭本尊</li>
+                    </ol>
+                </li>
+                <li><strong>装备建议：</strong>多带药品（至少5个绷带+2个医疗包），双武器上满子弹，边打边退边补给。沙袋掩体几乎被Boss一击摧毁，不要依赖。</li>
+                <li><strong>Boss掉落：</strong>矮鸭有概率掉落稀有武器"矮人霰弹枪"（近距离伤害极高）和1-2把随机钥匙。</li>
+            </ul>
+        </div>
+
+        <!-- 钥匙 -->
+        <div class="card" id="s1-t5">
+            <h3>🔑 零号区重要钥匙</h3>
+            <ul>
+                <li><strong>L形房子钥匙：</strong>用于开启灰房子。获取方式：零号区搜刮（集装箱区概率刷新）或完成杰夫任务一后野外商人概率出售。拿到后应作为每次必去打卡点。</li>
+                <li><strong>灰房子后门钥匙卡：</strong>搜刮完灰房子后，可用此卡从后门直接出去，走捷径通往矮鸭Boss区域，同时可开启灰房子内的保险箱（额外物资）。获取方式：灰房子内部概率刷新。</li>
+                <li><strong>补给箱钥匙：</strong>在仓库区获得（详见仓库区章节），可使用5次。开箱地点在矮鸭守护的传送信标处，箱内固定刷新高级弹药和稀有材料。</li>
+            </ul>
         </div>
     </section>
 
-    <main>
-        <!-- Maps Section -->
-        <section id="maps">
-            <div class="container">
-                <h2>🗺️ Interactive Maps</h2>
-                <p class="section-desc">Explore every corner of Duckov. Find extraction points, boss spawns, loot caches, and hidden stashes.</p>
-                
-                <div class="map-container">
-                    <span class="marker" style="top: 25%; left: 35%;" data-tooltip="Extraction: Duck Nest"></span>
-                    <span class="marker" style="top: 70%; left: 55%;" data-tooltip="Extraction: Drain Pipe"></span>
-                    <span class="marker" style="top: 50%; left: 75%;" data-tooltip="Boss: The Drake"></span>
-                    <span class="marker" style="top: 40%; left: 20%;" data-tooltip="Loot Cache"></span>
-                    <span class="marker" style="top: 80%; left: 80%;" data-tooltip="Key Spawn"></span>
-                </div>
+    <!-- ==================== 仓库区 ==================== -->
+    <section id="s2">
+        <h2>二、仓库区（Warehouse District）—— 天赋与蓝图</h2>
+        <p>仓库区是解锁新天赋与图纸的关键地图。核心目标是寻找隐藏的NPC，获取珍贵的道具蓝图和独立天赋树。<span class="badge blue">推荐等级</span> 完成零号区主线后</p>
 
-                <div class="cards-grid">
-                    <div class="card">
-                        <h3>Duckov Factory</h3>
-                        <p>Industrial zone with close-quarter combat. Key locations: Assembly Hall, The Coop.</p>
-                        <a href="#" class="card-link">View Full Map →</a>
-                    </div>
-                    <div class="card">
-                        <h3>Bread Lake</h3>
-                        <p>Open fields and scattered houses. Sniper risk high. Loot scattered in breadcrumbs.</p>
-                        <a href="#" class="card-link">View Full Map →</a>
-                    </div>
-                    <div class="card">
-                        <h3>The Pond</h3>
-                        <p>Swampy area with submerged loot. Watch out for duckweed camo enemies.</p>
-                        <a href="#" class="card-link">View Full Map →</a>
-                    </div>
-                </div>
+        <div class="card" id="s2-t1">
+            <h3><span class="task-number">3</span> 任务：解锁地道NPC与天赋树（仓库区核心任务）</h3>
+            <p><strong>接取条件：</strong>完成零号区杰夫的两个任务后，与安全屋内的"情报员"对话，获取仓库区入口坐标。</p>
+
+            <h4>📋 任务目标</h4>
+            <ul>
+                <li>在仓库区找到<span class="highlight">地道的隐藏NPC商人</span></li>
+                <li>与他对话，解锁<span class="highlight">独立天赋树</span>和<span class="highlight">道具蓝图购买</span></li>
+            </ul>
+
+            <h4>📍 详细步骤</h4>
+            <ol>
+                <li><strong>进入仓库区：</strong>从零号区断桥修复后通过，或从安全屋的传送点（需解锁后）直接进入。</li>
+                <li><strong>寻找地道入口：</strong>地道入口位于仓库区<span class="highlight">地图右下角</span>，一个被木板半遮挡的地下通道入口。入口旁有一个生锈的指示牌，上面写着"Storage B2"。</li>
+                <li><strong>需要钥匙：</strong>地道入口的铁门需要<span class="highlight">"地窖岔路钥匙"</span>才能打开。该钥匙获取方式：
+                    <ul>
+                        <li>仓库区搜刮——在仓库区二楼的办公室抽屉中概率刷新（约15%）</li>
+                        <li>击败仓库区Boss后概率掉落（约30%）</li>
+                        <li>零号区野外商人处完成杰夫任务二后概率出售</li>
+                    </ul>
+                </li>
+                <li><strong>进入地道：</strong>使用钥匙打开铁门后，沿楼梯下行约2层，到达B2层。地道内光线昏暗，建议携带手电筒（按F键开关）。</li>
+                <li><strong>找到NPC商人：</strong>在地道尽头的一个小房间内，有一位戴着防毒面具的NPC——<span class="highlight">"地下商人"</span>。与他对话即可：
+                    <ul>
+                        <li>解锁<span class="highlight">"工程学天赋树"</span>（包含武器改装效率提升、材料分解双倍产出、爆炸物伤害加成等）</li>
+                        <li>购买稀有道具蓝图（包括高级弹药制作、护甲强化套件、自动炮台等）</li>
+                    </ul>
+                </li>
+            </ol>
+
+            <div class="reward-box">
+                <strong>🎁 解锁收益：</strong>
+                <ul>
+                    <li>天赋树——工程学（共15个天赋节点，涵盖制造、分解、爆炸三大方向）</li>
+                    <li>蓝图购买权限——可购买约20种道具的制作蓝图</li>
+                    <li>地下商人还出售稀有材料（如"精炼钢锭"、"电路板"等），价格略高但省去搜刮时间</li>
+                </ul>
             </div>
-        </section>
 
-        <!-- Quests Section -->
-        <section id="quests">
-            <div class="container">
-                <h2>📜 Quest Walkthroughs</h2>
-                <p class="section-desc">Step-by-step guides for all trader quests. Never get stuck again.</p>
-                <div class="cards-grid">
-                    <div class="card">
-                        <h3>Fledgling's First Flight</h3>
-                        <p><strong>Trader:</strong> Prapor Ducklov</p>
-                        <p>Escape from Factory using the Duck Nest extraction. Reward: 5 Breadcrumbs.</p>
-                        <a href="#" class="card-link">Read Guide →</a>
-                    </div>
-                    <div class="card">
-                        <h3>Operation Breadcrumb</h3>
-                        <p><strong>Trader:</strong> Skier Quack</p>
-                        <p>Collect 3 golden breadcrumbs from Bread Lake and survive.</p>
-                        <a href="#" class="card-link">Read Guide →</a>
-                    </div>
-                    <div class="card">
-                        <h3>Egg Hunt</h3>
-                        <p><strong>Trader:</strong> Therapist Duck</p>
-                        <p>Find the hidden nest in The Pond and retrieve the Clutch Egg.</p>
-                        <a href="#" class="card-link">Read Guide →</a>
-                    </div>
-                </div>
+            <div class="tip-box">
+                <strong>💡 强烈建议：</strong>获得"地窖岔路钥匙"后，<span class="highlight">第一时间</span>前来解锁此NPC并开始升级工程学天赋树。天赋树中的"材料分解双倍产出"节点对中后期资源积累影响极大，越早解锁收益越高。
             </div>
-        </section>
-
-        <!-- Ammo & Weapons Section -->
-        <section id="ammo">
-            <div class="container">
-                <h2>🔫 Ammo & Ballistics</h2>
-                <p class="section-desc">Compare penetration, damage, and armor effectiveness. Build the best loadout.</p>
-                
-                <div class="ammo-table-wrapper">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Caliber</th>
-                                <th>Name</th>
-                                <th>Damage</th>
-                                <th>Penetration</th>
-                                <th>Armor Damage %</th>
-                                <th>Best Against</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>12x70</td>
-                                <td>Quack Shot</td>
-                                <td>160</td>
-                                <td>5</td>
-                                <td>20</td>
-                                <td>Unarmored</td>
-                            </tr>
-                            <tr>
-                                <td>7.62x39</td>
-                                <td>Duck Bite</td>
-                                <td>72</td>
-                                <td>32</td>
-                                <td>45</td>
-                                <td>Class 3-4</td>
-                            </tr>
-                            <tr>
-                                <td>5.56x45</td>
-                                <td>Feathered Dart</td>
-                                <td>52</td>
-                                <td>44</td>
-                                <td>52</td>
-                                <td>Class 4-5</td>
-                            </tr>
-                            <tr>
-                                <td>9x19</td>
-                                <td>Breadcrumb Pellet</td>
-                                <td>58</td>
-                                <td>15</td>
-                                <td>30</td>
-                                <td>Class 2-3</td>
-                            </tr>
-                            <tr>
-                                <td>.45 ACP</td>
-                                <td>Drake Breath</td>
-                                <td>90</td>
-                                <td>25</td>
-                                <td>35</td>
-                                <td>Class 3</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-                <p style="margin-top: 20px; color: var(--text-secondary);">Data reflects current wipe. Updated regularly.</p>
-            </div>
-        </section>
-
-        <!-- Beginner's Guide Section -->
-        <section id="guide">
-            <div class="container">
-                <h2>🎓 Beginner's Guide</h2>
-                <p class="section-desc">New to Duckov? Start here and learn how to survive your first raids.</p>
-                <div class="cards-grid">
-                    <div class="card">
-                        <h3>1. Understand Extractions</h3>
-                        <p>Every map has multiple extraction points. Some are always open, some require keys or special conditions. Study the map above before going in.</p>
-                    </div>
-                    <div class="card">
-                        <h3>2. Gear Fear is Real</h3>
-                        <p>Don't hoard good gear. Use it or lose it when the wipe comes. Start with budget loadouts to learn the mechanics.</p>
-                    </div>
-                    <div class="card">
-                        <h3>3. Sound is Your Best Weapon</h3>
-                        <p>Wear headphones. Listen for footsteps, quacks, and gunshots. Move slowly and stop often to detect enemies.</p>
-                    </div>
-                    <div class="card">
-                        <h3>4. Learn the Ammo Chart</h3>
-                        <p>Using the wrong ammo can mean death. Check the ammo table above and always bring rounds that can penetrate expected armor. Click <a href="#ammo">here</a> to jump to ammo section.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Latest News Section -->
-        <section id="news">
-            <div class="container">
-                <h2>📰 Latest Wipe & Updates</h2>
-                <p class="section-desc">Stay up to date with patch notes, new content, and meta changes.</p>
-                <div class="cards-grid">
-                    <div class="card">
-                        <h3>Patch 0.14.5 - The Pond Expansion</h3>
-                        <p>New area added to The Pond, including a boss lair. Water physics updated.</p>
-                        <span style="color: var(--text-secondary); font-size: 0.85rem;">June 15, 2025</span>
-                    </div>
-                    <div class="card">
-                        <h3>Wipe Announcement: Summer Sweep</h3>
-                        <p>Next wipe scheduled for July 20th. All progress reset. Prepare your early wipe strategies.</p>
-                        <span style="color: var(--text-secondary); font-size: 0.85rem;">June 10, 2025</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="container">
-            <p><strong>Duckov Guide</strong> is an unofficial fan project for Escape from Duckov. All game assets and trademarks are property of their respective owners. This site is not affiliated with Duckov Games.</p>
-            <p style="margin-top: 10px;"><a href="#">Privacy Policy</a> · <a href="#">Contact</a> · <a href="#">Contribute on GitHub</a></p>
         </div>
+
+        <div class="card" id="s2-t2">
+            <h3>🗺️ 仓库区其他探索要点</h3>
+            <ul>
+                <li><strong>地图最上方新增房间：</strong>需要"仓库主管钥匙"才能进入，内含稀有武器配件和1-2张随机钥匙。</li>
+                <li><strong>二楼办公室：</strong>抽屉中概率刷新"地窖岔路钥匙"，以及各类任务物品。</li>
+                <li><strong>连接农场镇：</strong>从仓库区地图左侧边缘可通往农场镇，但需要放置炸弹（详见农场镇章节）。</li>
+            </ul>
+        </div>
+
+        <div class="card" id="s2-t3">
+            <h3>👾 Boss：仓库区Boss</h3>
+            <ul>
+                <li><strong>位置：</strong>仓库区中央大厅（一楼，靠近大型货架区域）。</li>
+                <li><strong>建议装备：</strong>至少<span class="highlight">4级头盔</span>再挑战。Boss使用穿甲弹，低级头盔极易被一枪爆头。</li>
+                <li><strong>打法：</strong>利用大厅内的大量货架作为掩体，采用"探头-射击-缩回"的循环。Boss移动速度较慢，但伤害极高，不要贪枪。</li>
+                <li><strong>佣兵刷新：</strong>仓库区普通佣兵（黑鸭）掉落的护甲和武器质量不错，建议多刷以积累装备基础。</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ==================== 农场镇 ==================== -->
+    <section id="s3">
+        <h2>三、农场镇（Farm Town）—— 中期核心</h2>
+        <p>农场镇地图广阔，难度显著提升。普通敌人已装备三级甚至四级穿甲弹，几乎每个命名区域都盘踞着一位独特的头目（Boss）。<span class="badge red">推荐等级</span> 4级以上护甲</p>
+
+        <div class="card" id="s3-t1">
+            <h3>🗺️ 如何从仓库区进入农场镇</h3>
+            <ol>
+                <li>在仓库区地图<span class="highlight">左侧边缘</span>找到一扇标有"Farm Route"的大型铁门（坐标约 X:50, Y:400）。</li>
+                <li>铁门被锁链封锁，需要<span class="highlight">放置炸弹</span>炸开。炸弹可在仓库区地下商人处购买蓝图后自行制作，所需材料：火药×3 + 金属片×2 + 引信×1。</li>
+                <li>放置炸弹后远离至少15米，约5秒后爆炸，铁门开启。</li>
+                <li><span class="success">建议：</span>在仓库区搜刮充足、装备齐全（至少4级头甲）后再前往农场镇。农场镇敌人强度跳跃较大。</li>
+            </ol>
+        </div>
+
+        <div class="card" id="s3-t2">
+            <h3>🏠 XO房 —— 顶级物资房</h3>
+            <p>农场镇地图上分别有 <strong>X</strong> 和 <strong>O</strong> 标识的两个小房子（位于地图中部的电话亭任务点旁边），需要对应钥匙开门。</p>
+            <ul>
+                <li><strong>X房（神秘钥匙X）：</strong>位于电话亭东侧约50米，红色屋顶小房子。内部固定刷新显卡×1、Lab实验室钥匙卡×1（概率）、金徽章×1（概率）。</li>
+                <li><strong>O房（神秘钥匙O）：</strong>位于电话亭西侧约40米，蓝色屋顶小房子。内部固定刷新高级武器配件×2、稀有弹药箱×1。</li>
+                <li><strong>钥匙获取方式：</strong>
+                    <ul>
+                        <li>农场镇黑商（钓鱼码头旁山坡上）以3000-5000卢布购买</li>
+                        <li>农场镇各子Boss小概率掉落（约8-12%）</li>
+                        <li>极小概率（约2%）从农场镇普通容器中摸出</li>
+                    </ul>
+                </li>
+                <li><span class="success">建议：</span>尽早购买钥匙（优先X钥匙，因Lab钥匙卡更为关键），每次出行都检查XO房是否有刷新物资。</li>
+            </ul>
+        </div>
+
+        <div class="card" id="s3-t3">
+            <h3>🛒 关键NPC商人（农场镇黑商）</h3>
+            <ul>
+                <li><strong>位置：</strong>钓鱼码头左侧的山坡上（地图左下角，靠近水域）。沿码头木板路走到尽头，左转上坡约30米即可看到一间小木屋。</li>
+                <li><strong>售卖物品（核心）：</strong>
+                    <ul>
+                        <li>高级武器配件——瞄准镜、消音器、握把等</li>
+                        <li>成品武器——突击步枪、狙击步枪、霰弹枪</li>
+                        <li>顶级子弹——5级穿透弹、6级穿透弹</li>
+                        <li>神秘钥匙X、神秘钥匙O（各限购1把/每次刷新）</li>
+                        <li>Lab实验室三级凭证（进入J-Lab必备，限购1张/每次刷新）</li>
+                    </ul>
+                </li>
+                <li><strong>刷新机制：</strong>商人商品每次进入地图时刷新，可反复进出刷取所需物品。</li>
+                <li>这里是中后期装备补给的核心来源，建议每次出行前都来检查。</li>
+            </ul>
+        </div>
+
+        <div class="card" id="s3-t4">
+            <h3>⚠️ 农场镇注意事项</h3>
+            <ul>
+                <li>普通敌人已装备<span class="danger">3-4级穿甲弹</span>，护甲耐久消耗极快。建议携带备用护甲（背包中放1件）或修理工具。</li>
+                <li>多个Boss同时存在于地图不同区域，移动时注意<span class="highlight">听声辨位</span>（枪声、脚步声、Boss特有的吼叫声）。</li>
+                <li>农场镇地图中央的"电话亭"是一个安全区，敌人不会进入，可作为临时避难所和整理背包的地点。</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ==================== J-Lab ==================== -->
+    <section id="s4">
+        <h2>四、J-Lab 实验室 —— 高回报高风险</h2>
+        <p>J-Lab实验室是物资最丰富的地图，但敌人火力也最为凶猛。<span class="badge red">推荐等级</span> 5-6级护甲</p>
+
+        <div class="card" id="s4-t1">
+            <h3>🗺️ 进入条件与核心机制</h3>
+            <ul>
+                <li><strong>入口位置：</strong>零号区新增入口（完成仓库区主线后，零号区地图右下角会开放一个通往J-Lab的地下通道）。</li>
+                <li><strong>进入凭证：</strong>需要持有<span class="highlight">"Lab三级凭证"</span>。获取方式：农场镇黑商购买（约8000卢布），或完成仓库区地道NPC的支线任务获取。</li>
+            </ul>
+
+            <h4>⚡ 核心机制：备用电源</h4>
+            <ul>
+                <li><span class="danger">未启动备用电源时：</span>B2层一片漆黑（视野仅3米），部分电子门无法使用，严重限制行动范围和搜刮效率。</li>
+                <li><strong>启动方法：</strong>进入J-Lab后，优先前往B1层的"电力室"（地图中央偏左，标有闪电符号的房间），在控制台上按E键启动备用电源。</li>
+                <li>电力室门口通常有2-3个守卫，建议先清理再操作。</li>
+                <li>启动电源后，B2层照明恢复，所有电子门可正常开启，同时会激活地图内的自动炮台（敌对），注意规避。</li>
+            </ul>
+        </div>
+
+        <div class="card" id="s4-t2">
+            <h3>💰 物资亮点</h3>
+            <ul>
+                <li>即便没有特殊颜色的门卡，单次搜索也常能找到 <span class="highlight">5-6张显卡</span>（分布在B2层服务器机房和B1层办公区）。</li>
+                <li><strong>黄头（高级头盔）：</strong>在实验室1层红色区域（走廊尽头红色门房间）固定刷新。</li>
+                <li><strong>黄甲（高级护甲）：</strong>在实验室2层中心深处概率刷新（约30%），道具刷出时可以直接在地面上看到，不需要开箱。</li>
+            </ul>
+
+            <div class="warn-box">
+                <strong>⚠️ 彩蛋警告：</strong>实验室内存在一个彩蛋区域（B2层最深处，有一扇标有"⚠"的红色门）。若在没有做好万全准备的情况下贸然进入，可能被<span class="danger">瞬间传送回基地</span>，导致本次探索所有收获清零。务必在进入前将重要物品存入安全箱！进入该区域前建议先存档（如果游戏支持）。
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 风暴区 ==================== -->
+    <section id="s5">
+        <h2>五、风暴区（Storm Zone）—— 终局挑战</h2>
+        <p>风暴区是当前版本的终局地图，拥有四个Boss和一个隐藏Boss。<span class="badge red">推荐等级</span> 5-6级护甲 + 多种抗性针剂</p>
+
+        <div class="card" id="s5-t1">
+            <h3>🌩️ 四大Boss详细攻略</h3>
+
+            <h4>⚡ 电Boss（地图左上角）</h4>
+            <ul>
+                <li><strong>装备要求：</strong>5级头甲（最低）、硬化针（提升防御）、电抗针（减少电系伤害60%）。</li>
+                <li><strong>推荐武器：</strong>火AK + 紫弹（穿甲弹），可快速消灭。火属性武器对电Boss有伤害加成。</li>
+                <li><strong>攻击模式：</strong>远程释放3连闪电球（可侧移躲避），近身释放范围电击（翻滚可避开）。</li>
+                <li><strong>注意事项：</strong>扔雷时Boss会瞬移躲开，需要预判。求稳可以先套纸箱子（防御buff），扔个闪光弹致盲后再输出。</li>
+                <li><strong>掉落：</strong>电Boss的6级头盔（电抗+30%），风暴区开荒核心装备。</li>
+            </ul>
+
+            <hr class="divider">
+
+            <h4>🔩 物理Boss（地图左下角）—— 弱火</h4>
+            <ul>
+                <li><strong>装备要求：</strong>5级头甲、硬化针、黄针（提升攻击力）。</li>
+                <li><strong>特点：</strong>这是一个3人小队（物理Boss+2个护卫），使用烧甲的红弹（命中后护甲耐久直接归零）。</li>
+                <li><strong>推荐打法：</strong>
+                    <ol>
+                        <li><span class="danger">绝不要正面交锋！</span> 红弹一发就能让你的护甲报废。</li>
+                        <li>缓慢潜行靠近至约30米距离 → 投掷<span class="highlight">燃烧弹</span>（火属性对物理Boss有克制）→ 立即后撤跑开。</li>
+                        <li>火AK + 紫弹也是克制选择，在远处点射消耗。</li>
+                        <li>建议先打电Boss（获取电抗头盔），再打物理Boss，打完护甲坏了就丢弃换新。</li>
+                    </ol>
+                </li>
+            </ul>
+
+            <hr class="divider">
+
+            <h4>🔥 火Boss（地图右上角）</h4>
+            <ul>
+                <li><strong>弱点：</strong>弱冰属性武器（如冰霜霰弹枪）。具体位置见游戏内标注。</li>
+                <li><strong>装备要求：</strong>火抗针（减少火系伤害）、5级头甲。</li>
+                <li><strong>打法：</strong>火Boss会持续释放火焰光环（范围约8米），近战职业需频繁翻滚躲避。远程职业在15米外输出较为安全。</li>
+            </ul>
+
+            <hr class="divider">
+
+            <h4>☠️ 毒Boss（地图右下角）</h4>
+            <ul>
+                <li><strong>装备要求：</strong>硬化针、抗毒针（必须，否则中毒持续掉血）。</li>
+                <li><strong>推荐武器：</strong>黑DT（突击步枪）或MCX，站撸即可。毒Boss伤害在四大Boss中最低，主要威胁是中毒debuff。</li>
+                <li><strong>掉落：</strong>毒Boss的6级甲（毒抗+30%），日常在风暴区可穿着逛街和打毒/火Boss。这件护甲是风暴区日常活动的标配。</li>
+            </ul>
+        </div>
+
+        <div class="card" id="s5-t2">
+            <h3>🛡️ 隐藏Boss：口口口（四骑士）</h3>
+            <ul>
+                <li><strong>位置：</strong>地图右上角的隐藏区域（需要集齐四骑士头盔才能开启入口）。</li>
+                <li><strong>解锁条件：</strong>击败四大Boss各一次，收集四骑士的头盔（电、物理、火、毒各掉落1个），在地图右上角的祭坛处放置四个头盔，即可召唤隐藏Boss。</li>
+                <li><strong>打法：</strong>
+                    <ol>
+                        <li>制作<span class="highlight">风暴枪</span>（蓝图由隐藏Boss前置任务获取，需要风暴晶体×3+精炼钢锭×5）</li>
+                        <li>开打前打上全套针剂：黄针（攻击）、空间抗性针（防御空间系）、硬化针（防御）、强翅针（移速）</li>
+                        <li>在风暴枪的<span class="highlight">瞄射极限距离</span>（约60米）点爆Boss</li>
+                        <li>在这个距离下，Boss的雷（投掷物）根本炸不到你，没有任何威胁</li>
+                    </ol>
+                </li>
+                <li><strong>掉落：</strong>四骑士的头盔可解锁风暴枪图纸（如果尚未解锁），以及终局材料"空间核心"。</li>
+            </ul>
+        </div>
+
+        <div class="card" id="s5-t3">
+            <h3>💎 重要材料：空间晶体</h3>
+            <ul>
+                <li>空间晶体是提升大量生命值（+50HP）的关键升级材料。</li>
+                <li><strong>获取方法（完整步骤）：</strong>
+                    <ol>
+                        <li>装备<strong>抗风暴紫套</strong>（减少风暴环境伤害）+ 最好的头甲（6级为佳）</li>
+                        <li>在<span class="highlight">风暴2天气</span>还有30秒结束时出门（注意查看天气预报）</li>
+                        <li>出门后立刻打上<span class="highlight">弱效风暴抵抗针</span>（持续时间5分钟）</li>
+                        <li>换上最好的武器和装备，开始打风暴怪（风暴天气下刷新的特殊怪物）</li>
+                        <li>风暴怪有概率掉落空间晶体碎片，集齐5个碎片可合成1个空间晶体</li>
+                    </ol>
+                </li>
+                <li><strong>注意事项：</strong>没有火AK时要稳扎稳打，带上抗空间3（空间抗性针剂），多寻找掩体。风暴怪伤害极高，不要贪刀。</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ==================== 全Boss速查 ==================== -->
+    <section id="s6">
+        <h2>六、全Boss打法速查表</h2>
+        <table>
+            <thead>
+                <tr><th>Boss</th><th>所在地图</th><th>最低装备要求</th><th>核心打法</th><th>关键掉落</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>矮鸭</td>
+                    <td>零号区公路营地</td>
+                    <td>任意护甲 + 霰弹枪</td>
+                    <td>逐步清理外围杂兵 → 逐只引出黑鸭护卫 → 最后围杀Boss</td>
+                    <td>矮人霰弹枪、随机钥匙</td>
+                </tr>
+                <tr>
+                    <td>仓库区Boss</td>
+                    <td>仓库区中央大厅</td>
+                    <td>4级头盔（最低）</td>
+                    <td>利用货架掩体探头射击，不要贪枪。多刷雇佣兵积累装备。</td>
+                    <td>地窖岔路钥匙（概率）、高级护甲</td>
+                </tr>
+                <tr>
+                    <td>农场镇多Boss</td>
+                    <td>农场镇各命名区域</td>
+                    <td>5级头甲</td>
+                    <td>逐个区域清理，注意敌人穿甲弹等级高。利用电话亭安全区补给。</td>
+                    <td>神秘钥匙X/O、Lab凭证</td>
+                </tr>
+                <tr>
+                    <td>电Boss</td>
+                    <td>风暴区左上</td>
+                    <td>5级头甲 + 硬化针 + 电抗针</td>
+                    <td>火AK紫弹速杀，注意侧移躲闪电球，扔雷需预判瞬移。</td>
+                    <td>6级电抗头盔</td>
+                </tr>
+                <tr>
+                    <td>物理Boss</td>
+                    <td>风暴区左下</td>
+                    <td>5级头甲 + 硬化针 + 黄针</td>
+                    <td>扔燃烧弹后撤退，不正面交锋（红弹秒护甲）。远处用火AK消耗。</td>
+                    <td>6级物理抗性护甲</td>
+                </tr>
+                <tr>
+                    <td>火Boss</td>
+                    <td>风暴区右上</td>
+                    <td>火抗针 + 5级头甲</td>
+                    <td>弱冰属性。远程15米外输出，避免近身火焰光环。</td>
+                    <td>火系武器蓝图</td>
+                </tr>
+                <tr>
+                    <td>毒Boss</td>
+                    <td>风暴区右下</td>
+                    <td>硬化针 + 抗毒针</td>
+                    <td>黑DT/MCX站撸，威胁较低。注意解毒。</td>
+                    <td>6级毒抗护甲（日常神器）</td>
+                </tr>
+                <tr>
+                    <td>口口口（四骑士）</td>
+                    <td>风暴区右上祭坛</td>
+                    <td>风暴枪 + 全套针剂</td>
+                    <td>极限距离（60米）点爆，Boss的雷炸不到你。需先集齐四头盔。</td>
+                    <td>空间核心、风暴枪蓝图</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- ==================== 全钥匙速查 ==================== -->
+    <section id="s7">
+        <h2>七、关键钥匙与道具速查表</h2>
+        <table>
+            <thead>
+                <tr><th>钥匙/道具</th><th>获取方式</th><th>用途</th><th>所在地图</th><th>重要程度</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>L形房子钥匙</td>
+                    <td>零号区搜刮 / 野外商人购买</td>
+                    <td>开启灰房子（顶级物资点）</td>
+                    <td>零号区</td>
+                    <td>⭐⭐⭐⭐⭐</td>
+                </tr>
+                <tr>
+                    <td>灰房子后门钥匙卡</td>
+                    <td>灰房子内部搜刮</td>
+                    <td>捷径通往矮鸭Boss + 开启保险箱</td>
+                    <td>零号区</td>
+                    <td>⭐⭐⭐⭐</td>
+                </tr>
+                <tr>
+                    <td>地窖岔路钥匙</td>
+                    <td>仓库区办公室抽屉 / Boss掉落</td>
+                    <td>进入仓库区地道，解锁天赋NPC</td>
+                    <td>仓库区</td>
+                    <td>⭐⭐⭐⭐⭐</td>
+                </tr>
+                <tr>
+                    <td>仓库主管钥匙</td>
+                    <td>仓库区Boss掉落 / 搜刮</td>
+                    <td>开启仓库区顶层房间（稀有配件）</td>
+                    <td>仓库区</td>
+                    <td>⭐⭐⭐</td>
+                </tr>
+                <tr>
+                    <td>神秘钥匙X</td>
+                    <td>农场镇黑商购买 / Boss掉落</td>
+                    <td>开启X房（显卡、Lab钥匙卡）</td>
+                    <td>农场镇</td>
+                    <td>⭐⭐⭐⭐⭐</td>
+                </tr>
+                <tr>
+                    <td>神秘钥匙O</td>
+                    <td>农场镇黑商购买 / Boss掉落</td>
+                    <td>开启O房（高级武器配件）</td>
+                    <td>农场镇</td>
+                    <td>⭐⭐⭐⭐</td>
+                </tr>
+                <tr>
+                    <td>Lab三级凭证</td>
+                    <td>农场镇黑商购买 / 地道NPC任务</td>
+                    <td>进入J-Lab实验室</td>
+                    <td>零号区入口</td>
+                    <td>⭐⭐⭐⭐⭐</td>
+                </tr>
+                <tr>
+                    <td>Lab实验室钥匙卡</td>
+                    <td>X房概率刷新 / 黑商购买</td>
+                    <td>开启实验室特殊房间（额外物资）</td>
+                    <td>J-Lab</td>
+                    <td>⭐⭐⭐⭐</td>
+                </tr>
+                <tr>
+                    <td>四骑士头盔（×4）</td>
+                    <td>风暴区四大Boss各掉落1个</td>
+                    <td>召唤隐藏Boss口口口</td>
+                    <td>风暴区</td>
+                    <td>⭐⭐⭐⭐⭐</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- ===== 页脚 ===== -->
+    <footer>
+        <p><strong>Duckov Guide</strong> 是一个非官方的《逃离鸭科夫》粉丝攻略项目。所有游戏资产和商标归其各自所有者所有。本站与 Duckov Games 无任何关联。</p>
+        <p>攻略数据贡献者：LiuNian流年i 等社区玩家 | 数据整理与验证：Duckov Guide 团队 | 最后更新：2025年7月</p>
     </footer>
 
-    <script>
-        // Mobile menu toggle
-        const menuBtn = document.getElementById('mobile-menu-btn');
-        const navMenu = document.getElementById('nav-menu');
-        menuBtn.addEventListener('click', () => {
-            navMenu.classList.toggle('open');
-        });
+</div>
 
-        // Smooth scroll for nav links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth' });
-                    // Close mobile menu after clicking
-                    navMenu.classList.remove('open');
-                }
-            });
-        });
-
-        // Hero search handler: simple redirect to section based on keyword (for demo)
-        const heroSearchBtn = document.getElementById('hero-search-btn');
-        if (heroSearchBtn) {
-            heroSearchBtn.addEventListener('click', () => {
-                const input = document.querySelector('#hero .search-hero input');
-                const value = input ? input.value.toLowerCase().trim() : '';
-                let targetSelector = '';
-                if (value.includes('map')) targetSelector = '#maps';
-                else if (value.includes('quest')) targetSelector = '#quests';
-                else if (value.includes('ammo')) targetSelector = '#ammo';
-                else if (value.includes('guide') || value.includes('beginner')) targetSelector = '#guide';
-                else if (value.includes('news') || value.includes('update') || value.includes('patch')) targetSelector = '#news';
-                
-                if (targetSelector) {
-                    const target = document.querySelector(targetSelector);
-                    if (target) target.scrollIntoView({ behavior: 'smooth' });
-                } else {
-                    alert('Try searching for "map", "quest", "ammo", "guide", or "news".');
-                }
-            });
-        }
-
-        // Allow Enter key in hero search
-        document.querySelector('#hero .search-hero input')?.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') {
-                document.getElementById('hero-search-btn')?.click();
-            }
-        });
-
-        // Set active nav link based on scroll (simple version)
-        window.addEventListener('scroll', () => {
-            const sections = document.querySelectorAll('section[id]');
-            let scrollY = window.pageYOffset;
-            sections.forEach(current => {
-                const sectionHeight = current.offsetHeight;
-                const sectionTop = current.offsetTop - 100;
-                const sectionId = current.getAttribute('id');
-                if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
-                    document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
-                    document.querySelector(`nav a[href="#${sectionId}"]`)?.classList.add('active');
-                }
-            });
-        });
-    </script>
 </body>
 </html>
